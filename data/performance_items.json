@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-04T12:37:52",
-  "count": 95,
+  "generated_at": "2026-12-04T12:45:06",
+  "count": 96,
   "items": [
     {
       "id": 97,
@@ -18,6 +18,31 @@
       "content_full": "한양대학교 융합전자공학부 목지수 교수(AI과학자·자율실험실 연구, 2026.09 신규임용)를 HY-ABC 워크샵 외부 초청연사로 초청 확정. 일시: 2026.12.28(일) 오후 4:30, 장소 추후 안내, 주제: AI과학자 및 자율실험실 연구. AI 기반 자율실험실 최신 연구 동향 공유 예정.",
       "extra": {},
       "evidence": []
+    },
+    {
+      "id": 98,
+      "group": "education",
+      "group_label": "교육활동 성과",
+      "category": "학부인턴 배출",
+      "title": "BI/컴퓨팅코어 서버 자율사용자 교육",
+      "performers": [
+        "최재훈"
+      ],
+      "date": "2026-12-23",
+      "year": 2026,
+      "center": "공통/연구소",
+      "summary": "시스템 구성, 서버 로그인 방법, CPU/GPU 노드 사용 방법, Environment Module 사용 방법, Anaconda를 활용한 custom 소프트웨어 설치 방법, 서버 활용 실습 등",
+      "content_full": "시스템 구성, 서버 로그인 방법, CPU/GPU 노드 사용 방법, Environment Module 사용 방법, Anaconda를 활용한 custom 소프트웨어 설치 방법, 서버 활용 실습 등",
+      "extra": {
+        "degree": "기타"
+      },
+      "evidence": [
+        {
+          "kind": "image",
+          "url": "../images/performance/1796355906966_0_BI_.png",
+          "name": "BI컴퓨팅 서버 사용자 교육.png"
+        }
+      ]
     },
     {
       "id": 95,
