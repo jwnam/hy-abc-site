@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glocal Lab | Institute of Advanced BioConvergence (HY-ABC)</title>
+    <meta name="description" content="2026 Glocal Lab (Hub-type) — Introduction to the AI-Bio specialized convergence institute program of the Hanyang University Institute of Advanced BioConvergence (HY-ABC)">
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+      /* 글로컬랩 페이지 전용: 카드 3개 그리드 중앙정렬 (공통 style.css는 4열이라 좌측 쏠림 방지) */
+      .about-container .purpose-grid{
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 1040px;
+        margin-left: auto;
+        margin-right: auto;
+        justify-content: center;
+      }
+      @media (max-width: 900px){
+        .about-container .purpose-grid{ grid-template-columns: 1fr; max-width: 480px; }
+      }
+      /* 거버넌스 이미지 */
+      .gov-figure{ text-align:center; margin: 0 auto; max-width: 960px; }
+      .gov-figure img{ width:100%; height:auto; border:1px solid #e6ecf3; border-radius:12px; box-shadow:0 4px 16px rgba(11,42,74,.08); }
+      .gov-figure figcaption{ color:#5b6b7b; font-size:14px; margin-top:12px; }
+      /* 논문 사사 */
+      .ack-box{ max-width: 900px; margin: 0 auto; background:#f6f8fb; border:1px solid #e6ecf3; border-left:4px solid #1560bd; border-radius:10px; padding:22px 26px; }
+      .ack-box p{ margin:0 0 12px; }
+      .ack-box .en{ color:#5b6b7b; font-size:14px; }
+      .ack-box code{ background:#eef4fb; padding:1px 6px; border-radius:4px; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-main">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="../" class="logo">
+                    <img src="../../images/HY-ABC_EN_logo_2line.png" alt="Institute of Advanced BioConvergence HY-ABC — Institute of Advanced BioConvergence" class="logo-img" style="height:46px;width:auto;">
+                </a>
+            </div>
+            <button class="navbar-toggle" id="navbarToggle" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="navbar-menu" id="navbarMenu">
+                <li class="nav-item dropdown">
+                    <a href="about.html" class="nav-link">About</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about.html#greeting">Greeting</a></li>
+                        <li><a href="about.html#purpose">Mission</a></li>
+                        <li><a href="about.html#history">History</a></li>
+                        <li><a href="about.html#organization">Organization</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="glocallab.html" class="nav-link">Glocal Lab</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="glocallab.html#overview">Project Overview</a></li>
+                        <li><a href="glocallab.html#strategy">Three Strategies</a></li>
+                        <li><a href="glocallab.html#governance">Governance</a></li>
+                        <li><a href="glocallab.html#groups">Core Research Groups</a></li>
+                        <li><a href="glocallab.html#valley">EAST-ARC Valley</a></li>
+                        <li><a href="glocallab.html#goals">Target Outcomes</a></li>
+                        <li><a href="glocallab.html#research-roadmap">Research Roadmap</a></li>
+                        <li><a href="glocallab.html#education-roadmap">Education Roadmap</a></li>
+                        <li><a href="glocallab.html#acknowledgement">Acknowledgement</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="members.html" class="nav-link">Members</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="members.html#directors">Director</a></li><li><a href="members.html#officers">Steering Committee</a></li>
+                        <li><a href="members.html#researchers">Participating Researchers</a></li><li><a href="members.html#admin">Administrative Staff</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="research.html" class="nav-link">Research</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="research.html#publications">Key Publications</a></li>
+                        <li><a href="research.html#projects">Research Projects</a></li>
+                        <li><a href="research.html#patents">Patents</a></li><li><a href="performance.html">Performance Dashboard</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="facilities.html" class="nav-link">Facilities</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="facilities.html#infrastructure">Infrastructure</a></li>
+                        <li><a href="facilities.html#core">Core Facilities</a></li>
+                        <li><a href="facilities.html#openlab">Open Lab</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="activities.html" class="nav-link">Activities</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="activities.html#symposium">International Symposium</a></li>
+                        <li><a href="activities.html#minisymposium">Mini-Symposium</a></li>
+                        <li><a href="activities.html#annual">Annual Symposium</a></li><li><a href="activities.html#wedseminar">Wednesday Life Science Seminar</a></li><li><a href="activities.html#seminar">Institute Activities</a></li>
+                        <li><a href="activities.html#workshop">Education Programs</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="news.html" class="nav-link">News</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="news.html#notice">Notices</a></li>
+                        <li><a href="news.html#press">Press</a></li>
+                        <li><a href="news.html#mou">MOU</a></li>
+                        <li><a href="news.html#publications">Publications</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero-section">
+        <div class="hero-breadcrumb">
+            <a href="../index.html">HOME</a>
+            <span>&gt;</span>
+            <span>Glocal Lab</span>
+        </div>
+        <div class="hero-content">
+            <h1 class="animate-on-scroll">2026 Glocal Lab (Hub-type)</h1>
+            <p class="animate-on-scroll">Fostering an AI-Bio Specialized Convergence Institute · Hanyang Institute of Advanced BioConvergence (HY-ABC)</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="about-container">
+
+        <!-- 과제 개요 -->
+        <section id="overview" class="section greeting-section">
+            <div class="section-header animate-on-scroll">
+                <h2>Project Overview</h2>
+                <div class="header-line"></div>
+            </div>
+            <div class="greeting-content animate-on-scroll">
+                <div class="director-greeting">
+                    <p>The Institute of Advanced BioConvergence (HY-ABC) was selected for the 2026 Ministry of Education Academic Research Support Program in Science and Engineering <strong>"Glocal Lab (Hub-type)"</strong>,
+                    and is building a regional-hub research ecosystem based on an <strong>AI Virtual Lab → self-driving (autonomous) lab</strong> that converges bio-big data and AI.
+                    It realizes the Glocal Lab's purpose of "fostering a basic-research ecosystem hub that drives regional (Seoul Metropolitan Area) innovation" through the <strong>EAST-ARC Valley</strong> AI-Bio hub model.</p>
+                    <ul>
+                        <li><strong>Program</strong> : 2026 Academic Research Support Program in Science and Engineering, Glocal Lab (Hub-type) · Ministry of Education</li>
+                        <li><strong>Host Institution</strong> : Hanyang University (HY-ABC, under the specialized research institute HanYang Institute of Bioscience and Biotechnology)</li>
+                        <li><strong>Principal Investigator</strong> : Director Jin-Wu Nam</li>
+                        <li><strong>Program Period</strong> : 9 years (3+3+3 phases)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 비전 · 3대 전략 -->
+        <section id="strategy" class="section purpose-section">
+            <div class="section-header animate-on-scroll">
+                <h2>Vision · Three Strategies</h2>
+                <div class="header-line"></div>
+            </div>
+            <p class="animate-on-scroll" style="text-align:center;max-width:820px;margin:0 auto 32px;color:#5b6b7b;">
+                <strong>Realizing the Glocal vision of the EAST-ARC Valley</strong> through the fostering of an AI-enhanced Institute of Advanced BioConvergence (HY-ABC)</p>
+            <div class="purpose-grid animate-on-scroll">
+                <div class="purpose-card animate-on-scroll">
+                    <div class="purpose-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                    </div>
+                    <h3>Strategy 1 · Fostering an AI-Bio Specialized Convergence Institute</h3>
+                    <p>Operating two Core Research Groups (AI Precision Medicine · Biopharmaceutical Innovation / Drug Materials · RNA · Peptide Therapeutics) · Phased development of AI Virtual Lab → self-driving (autonomous) lab</p>
+                </div>
+                <div class="purpose-card animate-on-scroll">
+                    <div class="purpose-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-6h6v6"></path></svg>
+                    </div>
+                    <h3>Strategy 2 · Building the EAST-ARC Valley Hub</h3>
+                    <p>Establishment of the Pangyo Advanced BioConvergence Complex · Industry collaboration such as BioPlus · Operation of Tier 1/2/3 innovation-sharing platforms</p>
+                </div>
+                <div class="purpose-card animate-on-scroll">
+                    <div class="purpose-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20v-6"></path><path d="M6 20V10"></path><path d="M18 20V4"></path></svg>
+                    </div>
+                    <h3>Strategy 3 · Post-AI Talent Development + Startup Incubation</h3>
+                    <p>Development of dual-skill AI-Bio convergence talent · FrameShift startup incubation · Linkage with the RISE project's 500-company membership</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2대 핵심연구그룹 -->
+        <section id="groups" class="section purpose-section">
+            <div class="section-header animate-on-scroll">
+                <h2>Two Core Research Groups · AI Virtual Lab Center (Research Organization · Linkage)</h2>
+                <div class="header-line"></div>
+            </div>
+            <!-- 연구조직·연계 도식 (SVG) -->
+            <figure class="rg-figure animate-on-scroll" style="margin:0 auto 34px;max-width:1000px;">
+                <svg viewBox="0 0 1000 520" width="100%" role="img" aria-label="Diagram of the shared collaboration and linkage between the two Core Research Groups and the AI Virtual Lab Center" style="background:#fff;border:1px solid #e5e9f0;border-radius:14px;">
+                    <defs>
+                        <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+                        <marker id="arwB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+                    </defs>
+                    <!-- 공통 허브 (기반 센터) -->
+                    <rect x="280" y="24" width="440" height="96" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+                    <text x="500" y="52" text-anchor="middle" font-size="18" font-weight="700" fill="#3730a3">[Foundation] AI Virtual Lab Center</text>
+                    <text x="500" y="74" text-anchor="middle" font-size="12" fill="#6366f1">AI Co-Scientist Platform · Shared Collaboration Hub · Shared Bio-Instrument AI-Computing Core</text>
+                    <text x="500" y="100" text-anchor="middle" font-size="12.5" fill="#475569">Jin-Wu Nam (concurrent Director) · Yoojin Ha · Yohan Oh · Jeongyeon Lee · Woochang Hwang</text>
+                    <text x="500" y="144" text-anchor="middle" font-size="12.5" fill="#64748b">Shared Collaboration : Real-time data/model sharing · Mutual validation · Intelligent feedback loop (Lab-in-the-Loop)</text>
+                    <!-- 허브 ↔ 각 RG (양방향) -->
+                    <line x1="410" y1="120" x2="260" y2="200" stroke="#334155" stroke-width="1.6" marker-start="url(#arw)" marker-end="url(#arw)"/>
+                    <line x1="590" y1="120" x2="740" y2="200" stroke="#334155" stroke-width="1.6" marker-start="url(#arw)" marker-end="url(#arw)"/>
+                    <!-- RG1 -->
+                    <rect x="60" y="200" width="400" height="176" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                    <text x="260" y="230" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">RG1 · AI Precision Medicine · Biopharmaceutical Innovation</text>
+                    <text x="260" y="252" text-anchor="middle" font-size="12.5" fill="#334155">Group Leader Daewon Jeon (College of Medicine, Internal Medicine · MASLD)</text>
+                    <text x="80" y="282" font-size="11.5" fill="#475569">· Omics-based biomarker discovery for metabolic diseases</text>
+                    <text x="80" y="303" font-size="11.5" fill="#475569">· Digital bio precision-medicine solutions</text>
+                    <text x="80" y="324" font-size="11.5" fill="#475569">· Perturbation signaling networks · Natural-language virtual lab</text>
+                    <text x="80" y="352" font-size="10.5" fill="#1d4ed8">▸ Participants : Ailyn Yoon · Jongwook Choi · Yujeong Kim · Hyoyoung Lee · Hyeyoung Kim · Seungmin Lee</text>
+                    <!-- RG2 -->
+                    <rect x="540" y="200" width="400" height="176" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+                    <text x="740" y="228" text-anchor="middle" font-size="14" font-weight="700" fill="#6d28d9">RG2 · Drug Materials · RNA · Peptide Therapeutics Design</text>
+                    <text x="740" y="250" text-anchor="middle" font-size="12.5" fill="#334155">Group Leader Youngpil Kim (Dept. of Life Science · Protein Design)</text>
+                    <text x="560" y="280" font-size="11.5" fill="#475569">· Discovery and design of bio-materials modulating metabolic diseases</text>
+                    <text x="560" y="301" font-size="11.5" fill="#475569">· siRNA/ASO · Nanobodies · Cyclic peptides (SICLOPPS)</text>
+                    <text x="560" y="323" font-size="11" fill="#6d28d9">· Project Lead Bumsu Park (Discovery/design of biopharmaceutical materials)</text>
+                    <text x="560" y="352" font-size="10.5" fill="#6d28d9">▸ Participants : Kyungmin Lee · Jaehun Choi · Joonho Choi · Inchul Shin · Woncheol Lee · Eunsun Jin · Jinwon Lee · Dohyun Kim</text>
+                    <!-- 그룹간 연계: RG1 → RG2 (마커·표적 → 치료제) -->
+                    <text x="500" y="272" text-anchor="middle" font-size="10" fill="#1d4ed8">Markers · Targets</text>
+                    <line x1="460" y1="288" x2="540" y2="288" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arwB)"/>
+                    <!-- 공통 파이프라인 바 -->
+                    <rect x="60" y="428" width="880" height="60" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+                    <text x="500" y="454" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Shared Pipeline : Multi-omics DB → AI multi-layer virtual lab → High-throughput validation in self-driving lab → Lab-in-the-Loop lead-compound optimization</text>
+                    <text x="500" y="475" text-anchor="middle" font-size="10.5" fill="#64748b">Validation data from the self-driving lab is re-trained (fed back) into the virtual-lab hub, forming a self-improving intelligent loop</text>
+                </svg>
+                <figcaption style="text-align:center;color:#7b8794;font-size:0.86rem;margin-top:10px;">Shared collaboration framework of the two Core Research Groups and the AI Virtual Lab Center · Source: 2026 Glocal Lab (Hub-type) Research Proposal v1.1</figcaption>
+            </figure>
+
+            <!-- AI 가상실험실 센터 (공통 허브) 설명 -->
+            <div class="ack-box animate-on-scroll" style="margin-top:28px;">
+                <p><strong>[Foundation] AI Virtual Lab Center (Shared Collaboration Hub for the Two Groups)</strong> — Director Jin-Wu Nam (concurrent) · Yoojin Ha · Yohan Oh · Jeongyeon Lee · Woochang Hwang. A foundation center (separate from the Core Research Groups) that builds the AI Co-Scientist platform and the core virtual-lab architecture.</p>
+                <p style="margin-bottom:0;">As the <strong>hub through which the two Core Research Groups collaborate</strong>, it shares and mutually validates data and models in real time, forming an <strong>intelligent feedback loop (Lab-in-the-Loop)</strong> in which a discovery by one group immediately feeds into the research design of the other. This removes silos between groups and dramatically accelerates the pace of research.</p>
+            </div>
+            <p class="animate-on-scroll" style="text-align:center;max-width:900px;margin:24px auto 0;color:#5b6b7b;">
+                Shared Pipeline : Multi-omics DB → AI multi-layer virtual lab → High-throughput validation in self-driving lab → <strong>Lab-in-the-Loop</strong> lead-compound optimization (self-improving feedback loop)</p>
+        </section>
+
+        <!-- EAST-ARC Valley -->
+        <section id="valley" class="section greeting-section">
+            <div class="section-header animate-on-scroll">
+                <h2>EAST-ARC Valley Bio-Innovation Hub</h2>
+                <div class="header-line"></div>
+            </div>
+            <div class="greeting-content animate-on-scroll">
+                <div class="director-greeting">
+                    <p>It is an <strong>arc (ARC)-shaped AI-Bio industry-academia corridor</strong> connecting eastern Seoul (Wangsimni/Seongsu/Suseo/Munjeong) → southern Seoul Metropolitan Area (Pangyo·Gwanggyo) → Ansan (ERICA), with HY-ABC serving as the anchor hub.</p>
+                    <ul>
+                        <li><strong>Wangsimni ★Core</strong> — Hanyang University · HY-ABC · Hanyang University Hospital : Core hub · AI Virtual Lab</li>
+                        <li><strong>Seongsu</strong> — Portrai · NOBO Medicine : Joint research with AI startups · Spatial transcriptomics · Genome analysis</li>
+                        <li><strong>Suseo·Munjeong</strong> — Thermo Fisher · Geninus · Oncocross : Precision diagnostics · AI drug-development collaboration</li>
+                        <li><strong>Pangyo·Gwanggyo</strong> — BioPlus · BioNexus · IT/AI companies : Establishment of the Advanced BioConvergence Complex (by '29)</li>
+                        <li><strong>Ansan ERICA</strong> — HY-IPT · Kakao Data Center : Big data · Physical-AI · GPU linkage</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 거버넌스 -->
+        <section id="governance" class="section greeting-section">
+            <div class="section-header animate-on-scroll">
+                <h2>Institute Governance (Decision-Making System)</h2>
+                <div class="header-line"></div>
+            </div>
+            <figure class="gov-figure animate-on-scroll">
+                <img src="../../images/glocallab/governance.png" alt="Glocal Lab institute governance (decision-making system) — based on Research Proposal v1.1, two Core Research Groups">
+                <figcaption>Glocal Lab institute governance (decision-making system) · Source: 2026 Glocal Lab (Hub-type) Research Proposal v1.1</figcaption>
+            </figure>
+        </section>
+
+        <!-- 성과목표 -->
+        <section id="goals" class="section purpose-section">
+            <div class="section-header animate-on-scroll">
+                <h2>9-Year (3+3+3) Key Target Outcomes</h2>
+                <div class="header-line"></div>
+            </div>
+            <div class="purpose-grid animate-on-scroll">
+                <div class="purpose-card animate-on-scroll"><h3>25+ SCI(E) papers per phase</h3><p>75+ cumulative over 9 years · Focused on top-25% journals</p></div>
+                <div class="purpose-card animate-on-scroll"><h3>6–7 patent applications/registrations per phase</h3><p>Domestic · International (incl. PCT) · 3+ cumulative technology transfers · Royalty income</p></div>
+                <div class="purpose-card animate-on-scroll"><h3>AI-designed materials · markers · targets · therapeutics</h3><p>Discovery of precision-medicine markers, targets, and therapeutic lead compounds · AI-designed materials</p></div>
+                <div class="purpose-card animate-on-scroll"><h3>EAST-ARC Valley Industry-Academia</h3><p>16+ regional-company participations · 10+ cumulative startups over 9 years (supporting 1–2 teams/year)</p></div>
+            </div>
+            <p class="animate-on-scroll" style="text-align:center;max-width:900px;margin:14px auto 0;color:#8a97a5;font-size:0.86rem;">
+                ※ Reflecting Research Proposal v1.1 (2026-09) — Performance indicators lowered following the consolidation into two Core Research Groups (deletion of material-discovery sub-indicators and the negative-manufacturing-factory linkage). Adjusted from the previous targets (150 papers · 55 patents · 50 materials · 3 startups).
+            <p class="animate-on-scroll" style="text-align:center;max-width:860px;margin:28px auto 0;color:#5b6b7b;">
+                Infrastructure : Shared Bio-Instrument Center with 6 cores and 82+ instruments · AI computing (8× A100 80GB SXM + H100 · RTX3090) · Dedicated research space 165 pyeong + 57 pyeong</p>
+        </section>
+
+        <!-- 연구 로드맵 -->
+        <section id="research-roadmap" class="section greeting-section">
+            <div class="section-header animate-on-scroll">
+                <h2>Research Roadmap (Implementation Schedule)</h2>
+                <div class="header-line"></div>
+            </div>
+            <p class="animate-on-scroll" style="text-align:center;max-width:900px;margin:0 auto 22px;color:#5b6b7b;">
+                This is the 9-year (3+3+3) phased implementation schedule and the year-by-year performance indicators for each of the Three Strategies (Fostering an AI-Bio Specialized Institute · Building the EAST-ARC Valley Hub · POST-AI Talent Development·Startup).</p>
+            <figure class="gov-figure animate-on-scroll">
+                <img src="../../images/glocallab/research-roadmap.png" alt="Glocal Lab research roadmap (implementation schedule) — 9-year (3+3+3) phased implementation schedule and year-by-year performance indicators for each of the Three Strategies" style="width:100%;border:1px solid #e5e9f0;border-radius:12px;">
+                <figcaption>Phased implementation schedule (3+3+3: Introduction/Growth → Domestic Leadership → Global Leadership) and year-by-year performance indicators for each of the Three Strategies · Source: 2026 Glocal Lab (Hub-type) Research Proposal v1.1</figcaption>
+            </figure>
+        </section>
+
+        <!-- 교육 로드맵 -->
+        <section id="education-roadmap" class="section purpose-section">
+            <div class="section-header animate-on-scroll">
+                <h2>Education Roadmap (Developing the Next Generation of Scholars)</h2>
+                <div class="header-line"></div>
+            </div>
+            <p class="animate-on-scroll" style="text-align:center;max-width:900px;margin:0 auto 24px;color:#5b6b7b;">
+                By building a tailored support system for each growth stage, from the undergraduate level to the independent-researcher stage, we promote the continuous development of outstanding talent and their settlement in the region.</p>
+
+            <div class="section-header animate-on-scroll" style="margin-top:8px;"><h3 style="text-align:center;">Summary of Phased Performance-Plan Indicators</h3></div>
+            <div class="animate-on-scroll" style="overflow-x:auto;max-width:1000px;margin:0 auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:0.9rem;background:#fff;border:1px solid #e6ecf3;border-radius:10px;overflow:hidden;">
+                <thead>
+                  <tr style="background:#1560bd;color:#fff;text-align:left;">
+                    <th style="padding:11px 12px;">Category</th>
+                    <th style="padding:11px 12px;">Phase 1 (Years 1–3)</th>
+                    <th style="padding:11px 12px;">Phase 2 (Years 4–6)</th>
+                    <th style="padding:11px 12px;">Phase 3 (Years 7–10)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-top:1px solid #e6ecf3;"><td style="padding:10px 12px;font-weight:700;color:#0b2a4a;background:#f7fafd;">Talent Development</td><td style="padding:10px 12px;">12 Master's · 7 PhD</td><td style="padding:10px 12px;">15 Master's · 9 PhD</td><td style="padding:10px 12px;">13 Master's · 8 PhD</td></tr>
+                  <tr style="border-top:1px solid #eef2f6;"><td style="padding:10px 12px;font-weight:700;color:#0b2a4a;background:#f7fafd;">IC-PBL Projects</td><td style="padding:10px 12px;">3 pilot projects</td><td style="padding:10px 12px;">5+ per year</td><td style="padding:10px 12px;">15 cumulative completed</td></tr>
+                  <tr style="border-top:1px solid #eef2f6;"><td style="padding:10px 12px;font-weight:700;color:#0b2a4a;background:#f7fafd;">AI Literacy</td><td style="padding:10px 12px;">Establish and operate basic·applied courses</td><td style="padding:10px 12px;">50% completion of advanced course</td><td style="padding:10px 12px;">100% completion of all courses</td></tr>
+                  <tr style="border-top:1px solid #eef2f6;"><td style="padding:10px 12px;font-weight:700;color:#0b2a4a;background:#f7fafd;">Startup·Employment Linkage</td><td style="padding:10px 12px;">Complete system design</td><td style="padding:10px 12px;">5 startup·employment linkages</td><td style="padding:10px 12px;">80%+ cumulative linkage rate</td></tr>
+                  <tr style="border-top:1px solid #eef2f6;"><td style="padding:10px 12px;font-weight:700;color:#0b2a4a;background:#f7fafd;">Global Network</td><td style="padding:10px 12px;">3 new agreements with overseas institutions</td><td style="padding:10px 12px;">3 new agreements with overseas institutions</td><td style="padding:10px 12px;">1+ joint seminar per year</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="animate-on-scroll" style="text-align:center;max-width:900px;margin:16px auto 0;color:#8a97a5;font-size:0.86rem;">
+                ※ Source: 2026 Glocal Lab (Hub-type) Research Proposal v1.1 — Support measures by growth stage for the next generation of scholars and the phased performance plan (p.27). Linkage: Glocal Lab × BK21 · Glocal Lab × RISE.</p>
+        </section>
+
+        <!-- 융합인재교육 프로그램 -->
+        <section id="education" class="section purpose-section">
+            <div class="section-header animate-on-scroll">
+                <h2>Glocal Lab Convergence Talent Education Program</h2>
+                <div class="header-line"></div>
+            </div>
+            <p class="animate-on-scroll" style="text-align:center;max-width:900px;margin:0 auto 30px;color:#5b6b7b;">
+                Developing Post-AI-era <strong>dual-skill AI-Bio convergence talent</strong> — Wet (life science·experiment) × Dry (AI·data)
+                with <strong>mandatory cross-training</strong>, education based on the self-driving lab (Bio-Foundry), and a Glocal career path that builds a virtuous cycle of attracting and retaining outstanding next-generation scholars</p>
+
+            <div class="purpose-grid animate-on-scroll">
+                <div class="purpose-card animate-on-scroll">
+                    <h3>① Post-AI Dual-Skill Education Track<br><span style="font-size:0.85em;color:#6b7b8b;">Dual-Skill Master</span></h3>
+                    <p>Operating a dedicated Bio-Data Literacy curriculum (e.g., RNA structure-prediction AI modeling) and developing convergence researchers equipped with both experimental and AI competencies through <strong>mandatory cross-training</strong> between Wet/Dry lab researchers.</p>
+                </div>
+                <div class="purpose-card animate-on-scroll">
+                    <h3>② AI-Synergy Talent<br><span style="font-size:0.85em;color:#6b7b8b;">AI-Augmented Scientist</span></h3>
+                    <p>Through self-driving-lab-based education, researchers focus on <strong>design and interpretation</strong>. By fostering AI+IP convergence experts (with concurrent training in triadic-patent strategy), we build a Human-AI collaboration model in which creative insight is at the center of innovation.</p>
+                </div>
+                <div class="purpose-card animate-on-scroll">
+                    <h3>③ Glocal Career Path &amp; Recruitment</h3>
+                    <p>Supporting regional settlement through partner-company–Glocal Lab <strong>Joint-Appointment</strong>, Global Mobility short-term training, Glocal Lab–RISE–BK21 linked settlement scholarships, and an employment-guaranteed field-dispatch Residential Program.</p>
+                </div>
+            </div>
+
+            <div class="ack-box animate-on-scroll" style="margin-top:28px;">
+                <p><strong>Support by Growth Stage</strong> — Undergraduate (Bio-AI startup talent · CES participation) → Integrated Bachelor's-Master's-PhD program → Graduate school (Full-Stipend : Master's KRW 1.8M · PhD KRW 2.5M+/month, Glocal Fellowship +KRW 1M/month) → Postdoc·independent researcher (1:1 overseas co-advisor, full funding for overseas conferences, Staff Scientist appointment).</p>
+                <p style="margin-bottom:14px;"><strong>Linkage</strong> — Glocal Lab × BK21 (turning industry challenges into research topics · IC-PBL) · Glocal Lab × RISE (full-cycle proficiency in the self-driving lab) · AI talent-development bootcamp (2025~) · Hanyang Bridge / Intercollege Convergence School.</p>
+                <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+                    <thead>
+                        <tr style="background:#eef2ff;color:#3730a3;">
+                            <th style="padding:8px 10px;text-align:left;border:1px solid #dbe2ea;">Annual Personnel Recruitment (at steady-state level)</th>
+                            <th style="padding:8px 10px;border:1px solid #dbe2ea;">Bachelor's (Intern)</th>
+                            <th style="padding:8px 10px;border:1px solid #dbe2ea;">Master's</th>
+                            <th style="padding:8px 10px;border:1px solid #dbe2ea;">PhD</th>
+                            <th style="padding:8px 10px;border:1px solid #dbe2ea;">Postdoc</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding:8px 10px;border:1px solid #dbe2ea;color:#5b6b7b;">Year 1 ('26)</td>
+                            <td style="padding:8px 10px;border:1px solid #dbe2ea;text-align:center;">6</td>
+                            <td style="padding:8px 10px;border:1px solid #dbe2ea;text-align:center;">6</td>
+                            <td style="padding:8px 10px;border:1px solid #dbe2ea;text-align:center;">4</td>
+                            <td style="padding:8px 10px;border:1px solid #dbe2ea;text-align:center;">2</td>
+                        </tr>
+                        <tr style="background:#f8fafc;">
+                            <td style="padding:8px 10px;border:1px solid #dbe2ea;color:#5b6b7b;">Steady-state ('27~)</td>
+                            <td style="padding:8px 10px;border:1px solid #dbe2ea;text-align:center;">10</td>
+                            <td style="padding:8px 10px;border:1px solid #dbe2ea;text-align:center;">15</td>
+                            <td style="padding:8px 10px;border:1px solid #dbe2ea;text-align:center;">10</td>
+                            <td style="padding:8px 10px;border:1px solid #dbe2ea;text-align:center;">5</td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+                <p class="en" style="margin:12px 0 0;color:#7b8794;font-size:0.85rem;">※ Goal : 30+ cumulative region-settled research personnel · Staff Scientist·Research Professor appointments through attracting outstanding domestic and international postdocs (Source: 2026 Glocal Lab (Hub-type) Research Proposal)</p>
+            </div>
+        </section>
+
+        <!-- 논문 사사 (Acknowledgement) -->
+        <section id="acknowledgement" class="section purpose-section">
+            <div class="section-header animate-on-scroll">
+                <h2>Acknowledgement</h2>
+                <div class="header-line"></div>
+            </div>
+            <div class="ack-box animate-on-scroll">
+                <p><strong>[Korean]</strong> This work (paper) is a result of the Glocal Lab (Hub-type) program carried out with the support of the Ministry of Education of the Republic of Korea and the National Research Foundation of Korea in 2026. (Grant No.: <code>RS-2026-25560628</code>)</p>
+                <p class="en"><strong>[English]</strong> This work was supported by the GlocalLab (Hub-type) program
+                through the National Research Foundation of Korea (NRF) funded by the Ministry of Education (No. <code>RS-2026-25560628</code>).</p>
+                <p style="margin-bottom:0;font-size:14px;color:#5b6b7b;">※ Papers that apply this grant acknowledgement can be found on the <a href="research.html#publications" style="color:#1560bd;font-weight:600;">Research &gt; Key Publications</a> page.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>HanYang Institute of Advanced BioConvergence (HY-ABC)</h4>
+                <p>HanYang Institute of Advanced BioConvergence</p>
+                <p class="footer-address">Affiliated Research Institute of Hanyang University</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>TEL: +82-2-2220-XXXX</p>
+                <p>EMAIL: hi-abc@hanyang.ac.kr</p>
+                <p>ADDRESS: 222 Wangsimni-ro, Seongdong-gu, Seoul</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="./about.html">About</a></li>
+                    <li><a href="./glocallab.html">Glocal Lab</a></li>
+                    <li><a href="./research.html">Research</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Hanyang University</h4>
+                <p><a href="https://www.hanyang.ac.kr" target="_blank">www.hanyang.ac.kr</a></p>
+                <p class="footer-copyright">&copy; 2023-2026 HY-ABC. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+<div id="langSwitch" style="position:fixed;top:14px;right:14px;z-index:3000;display:flex;gap:2px;font-size:13px;font-weight:600;background:rgba(255,255,255,.93);border:1px solid #d7dee8;border-radius:20px;padding:3px 4px;box-shadow:0 2px 8px rgba(0,0,0,.14)"><a href="../../pages/glocallab.html" style="padding:3px 11px;border-radius:16px;text-decoration:none;color:#334155;background:transparent">KO</a><a href="glocallab.html" style="padding:3px 11px;border-radius:16px;text-decoration:none;color:#fff;background:#1450b6">EN</a></div>
+</body>
+</html>

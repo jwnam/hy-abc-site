@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facilities & Equipment - Institute of Advanced BioConvergence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --color-navy: #0a2850;
+            --color-teal: #00bcd4;
+            --color-purple: #5014a8;
+            --color-dark-gray: #1a1a1a;
+            --color-light-gray: #f5f5f5;
+            --color-text-dark: #333;
+            --color-text-light: #666;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            color: var(--color-text-dark);
+            line-height: 1.6;
+            background-color: #fff;
+        }
+
+        /* Page Header - Unsplash Background + Gradient Overlay */
+        .page-header {
+            position: relative;
+            background-image: url('https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(80, 20, 168, 0.75) 0%, rgba(122, 45, 191, 0.75) 100%);
+            z-index: 1;
+        }
+
+        .page-header > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Particle dots overlay effect */
+        .page-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .page-header-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-top: 0.5rem;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 0.95rem;
+            opacity: 0.95;
+            margin-top: 1rem;
+        }
+
+        .breadcrumb span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .breadcrumb span:not(:last-child)::after {
+            content: ">";
+            margin-left: 0.5rem;
+            opacity: 0.8;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Stats Section - Glassmorphism */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, #f5f5f5 0%, #fafafa 100%);
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-teal);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-purple);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Section */
+        .section {
+            padding: 3rem 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-navy);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::before {
+            content: "◈";
+            color: var(--color-teal);
+            font-size: 1.5rem;
+        }
+
+        /* Infrastructure Section */
+        .infrastructure-image {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            margin-bottom: 3rem;
+        }
+
+        .infrastructure-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .infrastructure-rooms {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .room-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            border-left: 4px solid var(--color-teal);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .room-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .room-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            color: var(--color-teal);
+        }
+
+        .room-number {
+            font-weight: 700;
+            color: var(--color-navy);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .room-description {
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Core Facilities */
+        .cores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .core-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .core-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+        }
+
+        .core-header {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+            color: white;
+            border-top: 4px solid;
+        }
+
+        .core-header.genomics {
+            background: linear-gradient(135deg, #00bcd4 0%, #00838f 100%);
+            border-top-color: #00bcd4;
+        }
+
+        .core-header.bioanalysis {
+            background: linear-gradient(135deg, #9c27b0 0%, #6a1b9a 100%);
+            border-top-color: #9c27b0;
+        }
+
+        .core-header.imaging {
+            background: linear-gradient(135deg, #2196f3 0%, #1565c0 100%);
+            border-top-color: #2196f3;
+        }
+
+        .core-header.computing {
+            background: linear-gradient(135deg, #5014a8 0%, #7a2dbf 100%);
+            border-top-color: #5014a8;
+        }
+
+        .core-header.biobanking {
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+            border-top-color: #4caf50;
+        }
+
+        .core-icon {
+            font-size: 1.8rem;
+            min-width: 2rem;
+        }
+
+        .core-name {
+            flex: 1;
+        }
+
+        .core-count {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .core-body {
+            padding: 1.5rem;
+        }
+
+        .equipment-list {
+            list-style: none;
+        }
+
+        .equipment-list li {
+            padding: 0.6rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--color-text-dark);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .equipment-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--color-teal);
+            font-weight: bold;
+        }
+
+        .equipment-year {
+            display: inline-block;
+            background: rgba(0, 188, 212, 0.15);
+            color: var(--color-teal);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+        }
+
+        /* Computing Section */
+        .computing-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .computing-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .computing-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .computing-specs {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .spec-category {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            border-left: 4px solid var(--color-purple);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .spec-category h4 {
+            color: var(--color-navy);
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .spec-list {
+            list-style: none;
+            display: grid;
+            gap: 0.4rem;
+        }
+
+        .spec-list li {
+            color: var(--color-text-dark);
+            font-size: 0.9rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .spec-list li::before {
+            content: "-";
+            position: absolute;
+            left: 0;
+            color: var(--color-teal);
+        }
+
+        /* Open Lab Section */
+        .openlab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .openlab-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .openlab-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .openlab-item-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            color: var(--color-teal);
+        }
+
+        .openlab-item-name {
+            font-weight: 600;
+            color: var(--color-navy);
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .openlab-item-count {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .infrastructure-rooms {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .computing-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .page-header-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .stats-section {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                padding: 2rem 1rem;
+            }
+
+            .stat-card {
+                padding: 1.5rem;
+            }
+
+            .infrastructure-rooms {
+                grid-template-columns: 1fr;
+            }
+
+            .cores-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .openlab-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section {
+                padding: 2rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .breadcrumb {
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header {
+                padding: 3rem 1rem;
+                min-height: 300px;
+            }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .breadcrumb {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .breadcrumb span:not(:last-child)::after {
+                display: none;
+            }
+
+            .stats-section {
+                grid-template-columns: 1fr;
+            }
+
+            .openlab-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-main">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="../" class="logo">
+                    <img src="../../images/HY-ABC_EN_logo_2line.png" alt="Institute of Advanced BioConvergence HY-ABC" class="logo-img" style="height:46px;width:auto;">
+                </a>
+            </div>
+            <button class="navbar-toggle" id="navbarToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+            <ul class="navbar-menu" id="navbarMenu">
+                <li class="nav-item dropdown"><a href="about.html" class="nav-link">About</a><ul class="dropdown-menu"><li><a href="about.html#intro">Greeting</a></li><li><a href="about.html#vision">Mission</a></li><li><a href="about.html#history">History</a></li><li><a href="about.html#organization">Organization</a></li></ul></li>
+                <li class="nav-item dropdown">
+                    <a href="glocallab.html" class="nav-link">GlocalLab</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="glocallab.html#overview">Project Overview</a></li>
+                        <li><a href="glocallab.html#strategy">Three Strategies</a></li>
+                        <li><a href="glocallab.html#governance">Governance</a></li>
+                        <li><a href="glocallab.html#groups">Core Research Groups</a></li>
+                        <li><a href="glocallab.html#valley">EAST-ARC Valley</a></li>
+                        <li><a href="glocallab.html#goals">Performance Goals</a></li>
+                        <li><a href="glocallab.html#research-roadmap">Research Roadmap</a></li>
+                        <li><a href="glocallab.html#education-roadmap">Education Roadmap</a></li>
+                        <li><a href="glocallab.html#acknowledgement">Acknowledgement</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown"><a href="members.html" class="nav-link">Members</a><ul class="dropdown-menu"><li><a href="members.html#directors">Director</a></li><li><a href="members.html#officers">Steering Committee</a></li><li><a href="members.html#researchers">Participating Researchers</a></li><li><a href="members.html#admin">Administrative Team</a></li></ul></li>
+                <li class="nav-item dropdown"><a href="research.html" class="nav-link">Research</a><ul class="dropdown-menu"><li><a href="research.html#publications">Key Publications</a></li><li><a href="research.html#projects">Research Projects</a></li>
+                        <li><a href="research.html#patents">Patents</a></li><li><a href="performance.html">Performance Overview</a></li></ul></li>
+                <li class="nav-item dropdown"><a href="facilities.html" class="nav-link">Facilities & Equipment</a><ul class="dropdown-menu"><li><a href="facilities.html#infrastructure">Infrastructure</a></li><li><a href="facilities.html#core">Core Facilities</a></li><li><a href="facilities.html#openlab">Open Lab</a></li></ul></li>
+                <li class="nav-item dropdown"><a href="activities.html" class="nav-link">Academic Activities</a><ul class="dropdown-menu"><li><a href="activities.html#symposium">International Symposium</a></li><li><a href="activities.html#minisymposium">Mini Symposium</a></li><li><a href="activities.html#annual">Annual Symposium</a></li><li><a href="activities.html#wedseminar">Life Science Wednesday Seminar</a></li><li><a href="activities.html#seminar">Institute Academic Activities</a></li><li><a href="activities.html#workshop">Education Programs</a></li></ul></li>
+                <li class="nav-item dropdown"><a href="news.html" class="nav-link">News</a><ul class="dropdown-menu"><li><a href="news.html#notice">Notices</a></li>
+                        <li><a href="news.html#press">Press Releases</a></li><li><a href="news.html#mou">MOU</a></li><li><a href="news.html#publications">Publications</a></li></ul></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <h1>Facilities & Equipment</h1>
+        <p class="page-header-subtitle">Advanced Research Facilities & Equipment</p>
+        <div class="breadcrumb">
+            <span><a href="../">Home</a></span>
+            <span>Facilities & Equipment</span>
+        </div>
+    </header>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+        <div class="stat-card">
+            <div class="stat-icon">📏</div>
+            <div class="stat-number">543.76m²</div>
+            <div class="stat-label">Dedicated Floor Area</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🔬</div>
+            <div class="stat-number">5</div>
+            <div class="stat-label">Core Facilities</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⚙️</div>
+            <div class="stat-number">49+</div>
+            <div class="stat-label">Research Equipment</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🧪</div>
+            <div class="stat-number">1</div>
+            <div class="stat-label">Open Lab</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Infrastructure Section -->
+        <section class="section" id="infrastructure">
+            <h2 class="section-title">Infrastructure</h2>
+            <div class="infrastructure-image">
+                <img src="../../images/facilities/infrastructure-map.png" alt="Facility infrastructure layout">
+            </div>
+            <div class="infrastructure-rooms">
+                <div class="room-item">
+                    <div class="room-icon">🏢</div>
+                    <div class="room-number">Director's Office / Distinguished Professor's Office (Room 215)</div>
+                    <div class="room-description">On-site work space support</div>
+                </div>
+                <div class="room-item">
+                    <div class="room-icon">📋</div>
+                    <div class="room-number">Administrative Office (Room 216)</div>
+                    <div class="room-description">Used by 3 administrative staff</div>
+                </div>
+                <div class="room-item">
+                    <div class="room-icon">👨‍🔬</div>
+                    <div class="room-number">Postdoctoral Researcher Office (Room 217)</div>
+                    <div class="room-description">Used by postdoctoral researchers</div>
+                </div>
+                <div class="room-item">
+                    <div class="room-icon">🎓</div>
+                    <div class="room-number">Research Professor Office (Room 218, Room 214-1)</div>
+                    <div class="room-description">Research professor office and laboratory</div>
+                </div>
+                <div class="room-item">
+                    <div class="room-icon">💬</div>
+                    <div class="room-number">Meeting Room (Room 226)</div>
+                    <div class="room-description">Meeting and collaboration space</div>
+                </div>
+                <div class="room-item">
+                    <div class="room-icon">📚</div>
+                    <div class="room-number">IC-PBL Room (Room 225)</div>
+                    <div class="room-description">Education and learning space</div>
+                </div>
+                <div class="room-item">
+                    <div class="room-icon">🔧</div>
+                    <div class="room-number">Bio Core Instrument Center Researcher Office (Room 219)</div>
+                    <div class="room-description">Researchers supporting equipment for each core</div>
+                </div>
+                <div class="room-item">
+                    <div class="room-icon">🧪</div>
+                    <div class="room-number">Open Lab (Room 223)</div>
+                    <div class="room-description">Shared laboratory</div>
+                </div>
+                <div class="room-item">
+                    <div class="room-icon">❄️</div>
+                    <div class="room-number">Biospecimen / Biobanking Core (Room 224)</div>
+                    <div class="room-description">Sample processing and storage</div>
+                </div>
+                <div class="room-item">
+                    <div class="room-icon">💻</div>
+                    <div class="room-number">BI / Computing Core (Room 213)</div>
+                    <div class="room-description">Data analysis and computing</div>
+                </div>
+                <div class="room-item">
+                    <div class="room-icon">🔭</div>
+                    <div class="room-number">Imaging Core (Room 220)</div>
+                    <div class="room-description">Microscopy and imaging equipment</div>
+                </div>
+                <div class="room-item">
+                    <div class="room-icon">🧬</div>
+                    <div class="room-number">Genomics Core (Room 221)</div>
+                    <div class="room-description">Genetic analysis equipment</div>
+                </div>
+                <div class="room-item">
+                    <div class="room-icon">🔬</div>
+                    <div class="room-number">Biospecimen Analysis Core (Room 222)</div>
+                    <div class="room-description">Sample analysis and processing</div>
+                </div>
+                <div class="room-item">
+                    <div class="room-icon">📊</div>
+                    <div class="room-number">Biodata Analysis Practice Room (Room 212)</div>
+                    <div class="room-description">Training facility for undergraduates / graduate students / researchers</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Facilities Section -->
+        <section class="section" id="core">
+            <h2 class="section-title">Core Facilities</h2>
+
+            <div class="cores-grid">
+                <!-- Genomics Core -->
+                <div class="core-card">
+                    <div class="core-header genomics">
+                        <div class="core-icon">🧬</div>
+                        <div class="core-name">Genomics Core</div>
+                        <div class="core-count">6 units</div>
+                    </div>
+                    <div class="core-body">
+                        <ul class="equipment-list">
+                            <li>Automated Nucleic Acid Electrophoresis System (TapeStation)<span class="equipment-year">2022</span></li>
+                            <li>Ultrasonic Homogenizer (Bioruptor)<span class="equipment-year">2022</span></li>
+                            <li>Microfluidic Single-Cell Transcriptome Preparation System (Chromium X)<span class="equipment-year">2022</span></li>
+                            <li>Droplet Digital PCR (ddPCR)<span class="equipment-year">2024</span></li>
+                            <li>Fluorometric Nucleic Acid Quantification System (Qubit)<span class="equipment-year">2023</span></li>
+                            <li>Automated DNA Size Selection System (BluePippin)<span class="equipment-year">2022</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Bioanalysis Core -->
+                <div class="core-card">
+                    <div class="core-header bioanalysis">
+                        <div class="core-icon">🔬</div>
+                        <div class="core-name">Biospecimen Analysis Core</div>
+                        <div class="core-count">5 units</div>
+                    </div>
+                    <div class="core-body">
+                        <ul class="equipment-list">
+                            <li>Isothermal Titration Calorimeter (nITC)<span class="equipment-year">2023</span></li>
+                            <li>Liquid Chromatography Mass Spectrometer (LC-MS)<span class="equipment-year">2023</span></li>
+                            <li>Cellular Metabolism Analyzer (Seahorse XF pro)<span class="equipment-year">2022</span></li>
+                            <li>High-Speed Automated Flow Cytometry Analyzer and Sorter<span class="equipment-year">2024</span></li>
+                            <li>Single-Cell Level Tissue Dissociator (gentleMACS)<span class="equipment-year">2023</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Imaging Core -->
+                <div class="core-card">
+                    <div class="core-header imaging">
+                        <div class="core-icon">🔭</div>
+                        <div class="core-name">Bioimaging Core</div>
+                        <div class="core-count">4 units</div>
+                    </div>
+                    <div class="core-body">
+                        <ul class="equipment-list">
+                            <li>Confocal Laser Scanning Microscope (LSM900)<span class="equipment-year">2022</span></li>
+                            <li>Slide Scanner (AxioScan 7)<span class="equipment-year">2023</span></li>
+                            <li>Live-Cell Imaging Dedicated Confocal Laser Scanning Microscope<span class="equipment-year">2022</span></li>
+                            <li>Super-Resolution Confocal Laser Scanning Microscope (Airyscan 2)<span class="equipment-year">2023</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Computing Core -->
+                <div class="core-card">
+                    <div class="core-header computing">
+                        <div class="core-icon">💻</div>
+                        <div class="core-name">BI / Computing Core</div>
+                        <div class="core-count">29 units</div>
+                    </div>
+                    <div class="core-body">
+                        <ul class="equipment-list">
+                            <li>Master Server</li>
+                            <li>GPU Node Server (incl. GPU H100)</li>
+                            <li>CPU Node Server x4</li>
+                            <li>MDS x2, MDT</li>
+                            <li>OSS x2, OST</li>
+                            <li>InfiniBand, 10GbE Switch, 1G Switch Hub</li>
+                            <li>LCD KVM, UPS</li>
+                            <li>Server Rack x7</li>
+                            <li>Monitoring System</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Biobanking Core -->
+                <div class="core-card">
+                    <div class="core-header biobanking">
+                        <div class="core-icon">❄️</div>
+                        <div class="core-name">Biospecimen Biobanking Core</div>
+                        <div class="core-count">4 units</div>
+                    </div>
+                    <div class="core-body">
+                        <ul class="equipment-list">
+                            <li>Automated Tissue Processor<span class="equipment-year">2023</span></li>
+                            <li>Rotary Microtome<span class="equipment-year">2023</span></li>
+                            <li>Paraffin Dryer<span class="equipment-year">2023</span></li>
+                            <li>Cryostat<span class="equipment-year">2024</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Open Lab Section -->
+        <section class="section" id="openlab">
+            <h2 class="section-title">Open Lab</h2>
+            <p style="color: var(--color-text-light); margin-bottom: 2rem; font-size: 0.95rem;">A shared laboratory open to all researchers on campus</p>
+            <div class="openlab-grid">
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">Microcentrifuge</div>
+                    <div class="openlab-item-count">7 units</div>
+                </div>
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">Centrifuge</div>
+                    <div class="openlab-item-count">2 units</div>
+                </div>
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">Real-Time PCR</div>
+                    <div class="openlab-item-count">2 units</div>
+                </div>
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">Spectrophotometer</div>
+                    <div class="openlab-item-count">1 unit</div>
+                </div>
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">PCR</div>
+                    <div class="openlab-item-count">1 unit</div>
+                </div>
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">Gel Documentation System</div>
+                    <div class="openlab-item-count">1 unit</div>
+                </div>
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">Microplate Reader</div>
+                    <div class="openlab-item-count">1 unit</div>
+                </div>
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">Water Bath</div>
+                    <div class="openlab-item-count">2 units</div>
+                </div>
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">Optical Microscope</div>
+                    <div class="openlab-item-count">1 unit</div>
+                </div>
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">Shaking Incubator</div>
+                    <div class="openlab-item-count">1 unit</div>
+                </div>
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">Autoclave</div>
+                    <div class="openlab-item-count">1 unit</div>
+                </div>
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">Drying Oven</div>
+                    <div class="openlab-item-count">1 unit</div>
+                </div>
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">pH Meter</div>
+                    <div class="openlab-item-count">1 unit</div>
+                </div>
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">Ice Maker</div>
+                    <div class="openlab-item-count">1 unit</div>
+                </div>
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">Clean Bench</div>
+                    <div class="openlab-item-count">2 units</div>
+                </div>
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">CO₂ Incubator</div>
+                    <div class="openlab-item-count">2 units</div>
+                </div>
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">General Incubator</div>
+                    <div class="openlab-item-count">2 units</div>
+                </div>
+                <div class="openlab-item">
+                    <div class="openlab-item-icon">⊚</div>
+                    <div class="openlab-item-name">Fume Hood</div>
+                    <div class="openlab-item-count">1 unit</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column footer-about">
+                    <div class="footer-logo"><span class="logo-subtitle">HY-IBB</span><span class="logo-text">Hanyang Institute of Advanced BioConvergence</span></div>
+                    <p class="footer-description">A Hanyang University affiliated institute leading data-driven bio convergence research by integrating bio big data and AI technologies.</p>
+                </div>
+                <div class="footer-column footer-contact"><h4>Contact</h4><p>Room 93, 2nd Floor, Student Union Building, Hanyang University<br>222 Wangsimni-ro, Seongdong-gu, Seoul</p><p>Tel. 02-2220-XXXX</p><p>Email. hi-abc@hanyang.ac.kr</p></div>
+                <div class="footer-column footer-links"><h4>Quick Links</h4><ul><li><a href="about.html">About</a></li><li><a href="research.html">Research</a></li><li><a href="facilities.html">Facilities</a></li><li><a href="activities.html">Academic Activities</a></li><li><a href="news.html">News</a></li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2024 HanYang Institute of Advanced BioConvergence (HY-ABC). All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+<div id="langSwitch" style="position:fixed;top:14px;right:14px;z-index:3000;display:flex;gap:2px;font-size:13px;font-weight:600;background:rgba(255,255,255,.93);border:1px solid #d7dee8;border-radius:20px;padding:3px 4px;box-shadow:0 2px 8px rgba(0,0,0,.14)"><a href="../../pages/facilities.html" style="padding:3px 11px;border-radius:16px;text-decoration:none;color:#334155;background:transparent">KO</a><a href="facilities.html" style="padding:3px 11px;border-radius:16px;text-decoration:none;color:#fff;background:#1450b6">EN</a></div>
+</body>
+</html>

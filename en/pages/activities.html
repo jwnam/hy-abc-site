@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Activities - HY-ABC Hanyang Institute of Advanced BioConvergence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Page Header */
+        .page-header {
+            position: relative;
+            height: 400px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #533483 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(26,26,46,0.85) 0%, rgba(22,33,62,0.80) 40%, rgba(15,52,96,0.75) 70%, rgba(83,52,131,0.80) 100%);
+            z-index: 1;
+        }
+
+        .page-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.08) 1px, transparent 1px),
+                radial-gradient(circle at 60% 70%, rgba(255,255,255,0.06) 1px, transparent 1px),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.07) 1px, transparent 1px);
+            background-size: 200px 200px, 250px 250px, 150px 150px;
+            z-index: 1;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .breadcrumb {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .page-title {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: rgba(255,255,255,0.8);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Layout */
+        .activities-section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1a1a2e;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            height: 4px;
+            width: 80px;
+            background: linear-gradient(90deg, #0f3460 0%, #533483 100%);
+            border-radius: 2px;
+        }
+
+        .subsection-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 40px;
+            margin-bottom: 16px;
+            color: #1a1a2e;
+        }
+
+        .subsection-description {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 32px;
+            max-width: 900px;
+        }
+
+        /* Poster Cards */
+        .poster-card {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .poster-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+        }
+
+        .poster-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .poster-image-wrapper img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+
+        .poster-card:hover .poster-image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .poster-card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .poster-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .poster-date {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(15,52,96,0.15) 0%, rgba(83,52,131,0.15) 100%);
+            color: #0f3460;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-top: auto;
+        }
+
+        /* Grid Layouts */
+        .grid-2x2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .grid-3x2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+            margin-bottom: 60px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .grid-1 {
+            margin-bottom: 60px;
+        }
+
+        .grid-5 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+            margin-bottom: 60px;
+        }
+
+        /* Large Image Section */
+        .large-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+            transition: transform 0.4s ease;
+        }
+
+        .large-image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .large-image-wrapper:hover img {
+            transform: scale(1.02);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header {
+                height: 300px;
+            }
+
+            .page-title {
+                font-size: 40px;
+            }
+
+            .page-subtitle {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .subsection-title {
+                font-size: 20px;
+            }
+
+            .grid-2x2,
+            .grid-3x2,
+            .grid-2,
+            .grid-5,
+            .grid-3 {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        /* Animation */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .activities-section {
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        /* ── Institute Academic Activities Board (thumbnail board) ── */
+        .event-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 24px;
+            margin-top: 10px;
+            margin-bottom: 60px;
+        }
+        .event-card {
+            cursor: pointer;
+            background: #fff;
+            border: 1px solid #e6ecf3;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(11,42,74,.07);
+            transition: transform .18s, box-shadow .18s;
+            display: flex;
+            flex-direction: column;
+        }
+        .event-card:hover { transform: translateY(-6px); box-shadow: 0 14px 34px rgba(0,188,212,.20); }
+        .event-thumb { position: relative; aspect-ratio: 3/4; overflow: hidden; background: #eef4fb; }
+        .event-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+        .event-card:hover .event-thumb img { transform: scale(1.05); }
+        .event-badge { position: absolute; top: 10px; left: 10px; z-index: 2; font-size: 11px; font-weight: 700; color: #fff; background: rgba(80,20,168,.88); border-radius: 6px; padding: 3px 9px; }
+        .event-thumb::after {
+            content: 'View Details →';
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, rgba(80,20,168,.75), rgba(0,188,212,.65));
+            color: #fff; font-weight: 700; font-size: 15px; letter-spacing: .02em;
+            opacity: 0; transition: opacity .25s;
+        }
+        .event-card:hover .event-thumb::after { opacity: 1; }
+        .event-meta { padding: 14px 16px; }
+        .event-meta h4 { font-size: 15px; font-weight: 700; color: #0b2a4a; margin: 0 0 6px; line-height: 1.4; }
+        .event-meta .ev-date { font-size: 13px; color: #5014a8; font-weight: 600; }
+
+        /* Text thumbnail without poster (temporary) */
+        .event-thumb-text { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; background: linear-gradient(135deg, #0a2850 0%, #5014a8 60%, #00bcd4 100%); }
+        .event-thumb-text .ett-title { font-size: 15px; font-weight: 700; line-height: 1.5; color: #fff; }
+        .event-thumb-text .ett-sub { margin-top: 12px; font-size: 12px; font-weight: 600; color: rgba(255,255,255,.85); }
+
+        /* ── Event modal (lightbox) ── */
+        .event-modal {
+            position: fixed; inset: 0; z-index: 1000;
+            display: none; align-items: center; justify-content: center;
+            padding: 30px; background: rgba(10,20,40,.72); backdrop-filter: blur(4px);
+        }
+        .event-modal.open { display: flex; }
+        .event-modal-box.no-images { grid-template-columns: 1fr; max-width: 640px; }
+        .event-modal-box {
+            position: relative; background: #fff; border-radius: 16px;
+            max-width: 1000px; width: 100%; max-height: 90vh; overflow: hidden;
+            display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);
+            box-shadow: 0 24px 70px rgba(0,0,0,.4);
+        }
+        .event-modal-images {
+            background: #0b1b33; padding: 20px; max-height: 90vh; overflow-y: auto;
+            display: flex; flex-direction: column; gap: 14px; align-items: center;
+        }
+        .event-modal-images img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+        .event-modal-body { padding: 30px 32px; max-height: 90vh; overflow-y: auto; }
+        .event-modal-body .em-date { display: inline-block; background: linear-gradient(135deg,#5014a8,#00bcd4); color: #fff; font-size: 13px; font-weight: 700; padding: 5px 13px; border-radius: 20px; margin-bottom: 16px; }
+        .event-modal-body h3 { font-size: 1.5rem; color: #0a2850; margin: 0 0 16px; line-height: 1.35; }
+        .event-modal-body p { font-size: 15px; line-height: 1.75; color: #42505f; margin: 0 0 12px; }
+        .event-modal-body ul { margin: 6px 0 14px; padding-left: 20px; }
+        .event-modal-body li { font-size: 14.5px; line-height: 1.7; color: #42505f; }
+        .event-modal-close {
+            position: absolute; top: 16px; right: 18px; z-index: 5;
+            width: 40px; height: 40px; border: none; border-radius: 50%;
+            background: rgba(255,255,255,.92); color: #0a2850; font-size: 24px; line-height: 1; cursor: pointer;
+            box-shadow: 0 2px 12px rgba(0,0,0,.25); transition: background .2s, transform .2s;
+        }
+        .event-modal-close:hover { background: #fff; transform: rotate(90deg); }
+        @media (max-width: 760px) {
+            .event-modal-box { grid-template-columns: 1fr; max-height: 92vh; overflow-y: auto; }
+            .event-modal-images, .event-modal-body { max-height: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-main">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="../" class="logo">
+                    <img src="../../images/HY-ABC_EN_logo_2line.png" alt="Institute of Advanced BioConvergence HY-ABC" class="logo-img" style="height:46px;width:auto;">
+                </a>
+            </div>
+            <button class="navbar-toggle" id="navbarToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+            <ul class="navbar-menu" id="navbarMenu">
+                <li class="nav-item dropdown"><a href="about.html" class="nav-link">About</a><ul class="dropdown-menu"><li><a href="about.html#intro">Greeting</a></li><li><a href="about.html#vision">Mission</a></li><li><a href="about.html#history">History</a></li><li><a href="about.html#organization">Organization</a></li></ul></li>
+                <li class="nav-item dropdown">
+                    <a href="glocallab.html" class="nav-link">GlocalLab</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="glocallab.html#overview">Project Overview</a></li>
+                        <li><a href="glocallab.html#strategy">Three Strategies</a></li>
+                        <li><a href="glocallab.html#governance">Governance</a></li>
+                        <li><a href="glocallab.html#groups">Core Research Groups</a></li>
+                        <li><a href="glocallab.html#valley">EAST-ARC Valley</a></li>
+                        <li><a href="glocallab.html#goals">Performance Goals</a></li>
+                        <li><a href="glocallab.html#research-roadmap">Research Roadmap</a></li>
+                        <li><a href="glocallab.html#education-roadmap">Education Roadmap</a></li>
+                        <li><a href="glocallab.html#acknowledgement">Acknowledgement</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown"><a href="members.html" class="nav-link">Members</a><ul class="dropdown-menu"><li><a href="members.html#directors">Director</a></li><li><a href="members.html#officers">Steering Committee</a></li><li><a href="members.html#researchers">Participating Researchers</a></li><li><a href="members.html#admin">Administrative Team</a></li></ul></li>
+                <li class="nav-item dropdown"><a href="research.html" class="nav-link">Research</a><ul class="dropdown-menu"><li><a href="research.html#publications">Key Publications</a></li><li><a href="research.html#projects">Research Projects</a></li>
+                        <li><a href="research.html#patents">Patents</a></li><li><a href="performance.html">Performance Status</a></li></ul></li>
+                <li class="nav-item dropdown"><a href="facilities.html" class="nav-link">Facilities &amp; Equipment</a><ul class="dropdown-menu"><li><a href="facilities.html#infrastructure">Infrastructure Status</a></li><li><a href="facilities.html#core">Core Facilities</a></li><li><a href="facilities.html#openlab">Open Lab</a></li></ul></li>
+                <li class="nav-item dropdown"><a href="activities.html" class="nav-link">Academic Activities</a><ul class="dropdown-menu"><li><a href="activities.html#symposium">International Symposium</a></li><li><a href="activities.html#minisymposium">Mini Symposium</a></li><li><a href="activities.html#annual">Annual Symposium</a></li><li><a href="activities.html#wedseminar">Life Science Wednesday Seminar</a></li><li><a href="activities.html#seminar">Institute Academic Activities</a></li><li><a href="activities.html#workshop">Education Programs</a></li></ul></li>
+                <li class="nav-item dropdown"><a href="news.html" class="nav-link">News</a><ul class="dropdown-menu"><li><a href="news.html#notice">Notices</a></li>
+                        <li><a href="news.html#press">Press Releases</a></li><li><a href="news.html#mou">MOU</a></li><li><a href="news.html#publications">Publications</a></li></ul></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="page-header-content">
+            <div class="breadcrumb">Home > Academic Activities</div>
+            <h1 class="page-title">Academic Activities</h1>
+            <p class="page-subtitle">HY-ABC, leading the latest research trends and a global academic network</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container" style="padding: 80px 20px;">
+
+        <!-- Section 1: International Academic Activities -->
+        <section class="activities-section" id="symposium">
+            <h2 class="section-title">International Academic Activities</h2>
+            <div style="margin-top: 50px;"></div>
+
+            <!-- Subsection: AI Bio International Symposium -->
+            <h3 class="subsection-title">AI Bio International Symposium</h3>
+            <p class="subsection-description">
+                An international symposium inviting distinguished researchers from Korea and abroad each year to discuss the latest trends in AI and bio convergence research
+            </p>
+
+            <div class="grid-2x2">
+                <!-- Card 1 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/symposium-2023.png" alt="2023.6.19 - Data-driven, AI-aided Molecular Modeling and Drug Design">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">Data-driven, AI-aided Molecular Modeling and Drug Design</h4>
+                        <span class="poster-date">2023.6.19</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/symposium-2024.jpg" alt="2024.5.31 - AI-Driven Digital Biology and Advanced BioConvergence">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">AI-Driven Digital Biology and Advanced BioConvergence</h4>
+                        <span class="poster-date">2024.5.31</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/symposium-2025-lecture.jpg" alt="2025.4.22 - AIxBIO Distinguished Lecture">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">AIxBIO Distinguished Lecture</h4>
+                        <span class="poster-date">2025.4.22</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/symposium-2025-forum.jpg" alt="2025.4.23 - AIxBIO Global Forum">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">AIxBIO Global Forum</h4>
+                        <span class="poster-date">2025.4.23</span>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/seminar-aigenomics-20260904.jpg" alt="2026.9.4 - AI-driven Advanced Genomics and Drug Discovery (Speakers: Dr. Yayoi Natsume-Kitatani · Dr. Jonathan Goke, College of Natural Sciences Room 123)">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">AI-driven Advanced Genomics and Drug Discovery</h4>
+                        <span class="poster-date">2026.9.4 · Special Invited Seminar</span>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/seminar-ulitsky-20261002.jpg" alt="2026.10.2 - Complex Gene Regulation by Long Noncoding RNAs Encoding Small Peptides (Speaker: Prof. Igor Ulitsky, Weizmann Institute of Science)">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">Complex Gene Regulation by Long Noncoding RNAs Encoding Small Peptides</h4>
+                        <span class="poster-date">2026.10.2 · Special Invited Seminar (Prof. Igor Ulitsky, Weizmann)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Hanyang Bio International Mini Symposium Series -->
+        <section class="activities-section" id="minisymposium">
+            <h2 class="section-title">Hanyang Bio International Mini Symposium Series</h2>
+            <p class="subsection-description" style="margin-top: 30px;">
+                An international symposium organized as a first-half and second-half series each year. Designed to discuss the latest trends in life science research with outstanding researchers worldwide and to build a global collaborative research network
+            </p>
+
+            <div class="grid-3x2">
+                <!-- Card 1 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/mini-sym-1.png" alt="1st Series (2021.8~12)">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">1st Series</h4>
+                        <span class="poster-date">2021.8~12</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/mini-sym-6.jpg" alt="6th Series (2024.1~6)">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">6th Series</h4>
+                        <span class="poster-date">2024.1~6</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/mini-sym-7.jpg" alt="7th Series (2024.9~12)">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">7th Series</h4>
+                        <span class="poster-date">2024.9~12</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/mini-sym-8.jpg" alt="8th Series (2025.3~6)">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">8th Series</h4>
+                        <span class="poster-date">2025.3~6</span>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/mini-sym-9.jpg" alt="9th Series (2025.7~12)">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">9th Series</h4>
+                        <span class="poster-date">2025.7~12</span>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/mini-sym-10.jpg" alt="10th Series (2026.3~7)">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">10th Series</h4>
+                        <span class="poster-date">2026.3~7</span>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/mini-sym-11.jpg" alt="11th Hanyang Bio International Mini Symposium Series (2026.9~2027.1)">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">11th Series</h4>
+                        <span class="poster-date">2026.9~2027.1</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Hanyang Institute of Bioscience and Biotechnology Annual Symposium (top level) -->
+        <section class="activities-section" id="annual">
+            <h2 class="section-title">Hanyang Institute of Bioscience and Biotechnology Annual Symposium</h2>
+            <p class="subsection-description" style="margin-top: 30px;">
+                Through the Annual Symposium jointly held with the Hanyang Institute of Bioscience and Biotechnology (specialized research institute), distinguished domestic researchers are invited each year to strengthen research capabilities by sharing domestic and international research trends and the latest technologies
+            </p>
+
+            <div class="grid-2">
+                <!-- Card 1 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/annual-2024.jpg" alt="2024.8.23">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">Annual Symposium</h4>
+                        <span class="poster-date">2024.8.23</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/annual-2025.jpg" alt="2025.8.29">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">Annual Symposium</h4>
+                        <span class="poster-date">2025.8.29</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/annual-2026.jpg" alt="2026.8.21 - 2026 HY-IBB Annual Symposium (Hanyang University HIT Building 6F Main Conference Room)">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">Annual Symposium</h4>
+                        <span class="poster-date">2026.8.21</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Life Science Wednesday Seminar (top level) -->
+        <section class="activities-section" id="wedseminar">
+            <h2 class="section-title">Life Science Wednesday Seminar</h2>
+            <p class="subsection-description" style="margin-top: 30px;">
+                A life science seminar held every Wednesday during the semester. Distinguished domestic researchers from each field of bio are invited to introduce the latest research trends
+            </p>
+
+            <div class="grid-3">
+                <!-- Card 1 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/seminar-2025-1.png" alt="2025 Spring Semester">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">Life Science Wednesday Seminar</h4>
+                        <span class="poster-date">2025 Spring Semester</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/seminar-2025-2.png" alt="2025 Fall Semester">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">Life Science Wednesday Seminar</h4>
+                        <span class="poster-date">2025 Fall Semester</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/seminar-2026-1.jpeg" alt="2026 Spring Semester">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">Life Science Wednesday Seminar</h4>
+                        <span class="poster-date">2026 Spring Semester</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/seminar-2026-2.jpg" alt="2026 Fall Semester - 2026 Fall Semester Wednesday Seminar Series on Life Science">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">Life Science Wednesday Seminar</h4>
+                        <span class="poster-date">2026 Fall Semester</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Institute Academic Activities (board — click thumbnail for original poster & description modal) -->
+        <section class="activities-section" id="seminar">
+            <h2 class="section-title">Institute Academic Activities</h2>
+            <p class="subsection-description" style="margin-top: 30px;">
+                Major academic events such as symposia, seminars, workshops, and webinars hosted or co-hosted by the Institute of Advanced BioConvergence. Click a thumbnail to view the original poster together with detailed content.
+            </p>
+
+            <div class="event-board">
+                <!-- BIOINFO/GIW ISCB-Asia 2026 — HY-ABC Glocal Workshop -->
+                <div class="event-card" onclick="openEventModal('iscb-asia-2026')" tabindex="0" role="button" aria-label="View details for BIOINFO/GIW ISCB-Asia 2026 — HY-ABC Glocal Workshop">
+                    <div class="event-thumb">
+                        <span class="event-badge">Workshop</span>
+                        <img src="../../images/performance/1795591585536_0_169_PPT2x.png" alt="BIOINFO/GIW ISCB-Asia 2026 — HY-ABC Glocal Workshop poster">
+                    </div>
+                    <div class="event-meta">
+                        <h4>BIOINFO/GIW ISCB-Asia 2026 — HY-ABC Glocal Workshop</h4>
+                        <span class="ev-date">2026.11.18</span>
+                    </div>
+                </div>
+
+                <!-- KIST-CABR Joint Symposium -->
+                <div class="event-card" onclick="openEventModal('kist-cabr')" tabindex="0" role="button" aria-label="View details for HY-ABC–KIST(CABR) Joint Research Symposium">
+                    <div class="event-thumb">
+                        <span class="event-badge">Symposium</span>
+                        <img src="../../images/activities/kist-cabr-symposium-2026-11.jpg" alt="HY-ABC–KIST(CABR) Joint Research Symposium poster">
+                    </div>
+                    <div class="event-meta">
+                        <h4>HY-ABC–KIST(CABR) Joint Research Symposium</h4>
+                        <span class="ev-date">2026.11.16</span>
+                    </div>
+                </div>
+
+                <!-- GlocalLab Kick-off Meeting -->
+                <div class="event-card" onclick="openEventModal('kickoff')" tabindex="0" role="button" aria-label="View details for GlocalLab Kick-off Meeting">
+                    <div class="event-thumb">
+                        <span class="event-badge">Meeting</span>
+                        <img src="../../images/activities/kickoff-2026-11.jpg" alt="GlocalLab Kick-off Meeting poster">
+                    </div>
+                    <div class="event-meta">
+                        <h4>GlocalLab Kick-off Meeting</h4>
+                        <span class="ev-date">2026.11.4</span>
+                    </div>
+                </div>
+
+                <!-- 1st Hanyang University × University of Seoul Life Science Academic Exchange Symposium -->
+                <div class="event-card" onclick="openEventModal('hyuos-life2')" tabindex="0" role="button" aria-label="View details for 1st Hanyang University × University of Seoul Academic Exchange Symposium">
+                    <div class="event-thumb">
+                        <span class="event-badge">Symposium</span>
+                        <img src="../../images/activities/hyuos-life2-sym-2026-10.jpg" alt="1st Hanyang University × University of Seoul Life Science Academic Exchange Symposium poster">
+                    </div>
+                    <div class="event-meta">
+                        <h4>1st Hanyang University × University of Seoul Academic Exchange Symposium</h4>
+                        <span class="ev-date">2026.10.27</span>
+                    </div>
+                </div>
+
+                <!-- Cellanome Webinar -->
+                <div class="event-card" onclick="openEventModal('cellanome')" tabindex="0" role="button" aria-label="View details for Cellanome–Hanyang University Joint Webinar">
+                    <div class="event-thumb">
+                        <span class="event-badge">Webinar</span>
+                        <img src="../../images/activities/cellanome-webinar-2026-10.jpg" alt="Cellanome–Hanyang University Joint Webinar poster">
+                    </div>
+                    <div class="event-meta">
+                        <h4>Cellanome–Hanyang University Joint Webinar</h4>
+                        <span class="ev-date">2026.10.22</span>
+                    </div>
+                </div>
+
+                <!-- HANYANG–KBSI Honam Center Joint Workshop (merged with Gwangju Center Workshop) -->
+                <div class="event-card" onclick="openEventModal('kbsi-honam')" tabindex="0" role="button" aria-label="View details for HANYANG–KBSI Honam Center Joint Workshop">
+                    <div class="event-thumb">
+                        <span class="event-badge">Workshop</span>
+                        <img src="../../images/activities/kbsi-workshop-2026-10.jpg" alt="HANYANG–KBSI Honam Center Joint Workshop poster">
+                    </div>
+                    <div class="event-meta">
+                        <h4>HANYANG–KBSI Honam Center Joint Workshop</h4>
+                        <span class="ev-date">2026.10.21 · 2025.5.29</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Education Programs -->
+        <section class="activities-section" id="workshop">
+            <h2 class="section-title">Education Programs</h2>
+
+            <!-- Subsection: BI/Computing Core User Training and Biodata Analysis Workshop -->
+            <h3 class="subsection-title">BI/Computing Core User Training and Biodata Analysis Workshop</h3>
+            <p class="subsection-description">
+                Biodata-related training conducted for on-campus researchers (faculty and students)
+            </p>
+
+            <div class="grid-5">
+                <!-- Card 1 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/bi-workshop-2023.jpg" alt="2023.8.31">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">BI Workshop</h4>
+                        <span class="poster-date">2023.8.31</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/bi-workshop-2024-02.jpg" alt="2024.2.28">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">BI Workshop</h4>
+                        <span class="poster-date">2024.2.28</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/bi-workshop-2024-08.jpg" alt="2024.8.27">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">BI Workshop</h4>
+                        <span class="poster-date">2024.8.27</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/bi-workshop-2025-08.jpg" alt="2025.8.21">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">BI Workshop</h4>
+                        <span class="poster-date">2025.8.21</span>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/activities/bi-workshop-2026-02.jpg" alt="2026.2.24">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">BI Workshop</h4>
+                        <span class="poster-date">2026.2.24</span>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <!-- Temporary thumbnail: replace when the actual 2026.8 BI Workshop poster is available (bi-workshop-2026-08.jpg) -->
+                        <img src="../../images/activities/bi-workshop-2025-08.jpg" alt="2026.8.25 - BI/Computing Core User Training and Biodata Analysis Workshop (Natural Sciences Building Room 123, online/offline hybrid)">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">BI Workshop</h4>
+                        <span class="poster-date">2026.8.25</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Institute Academic Activities event modal (lightbox) -->
+    <div class="event-modal" id="eventModal" onclick="if(event.target===this)closeEventModal()">
+        <div class="event-modal-box">
+            <button class="event-modal-close" onclick="closeEventModal()" aria-label="Close">&times;</button>
+            <div class="event-modal-images" id="emImages"></div>
+            <div class="event-modal-body">
+                <span class="em-date" id="emDate"></span>
+                <h3 id="emTitle"></h3>
+                <div id="emDesc"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column footer-about">
+                    <div class="footer-logo">
+                        <span class="logo-subtitle">HY-IBB</span>
+                        <span class="logo-text">Hanyang Institute of Advanced BioConvergence</span>
+                    </div>
+                    <p class="footer-description">A research institute affiliated with Hanyang University, leading data-driven bio convergence research by integrating bio big data and AI technologies.</p>
+                </div>
+                <div class="footer-column footer-contact">
+                    <h4>Contact</h4>
+                    <p>Hanyang University Student Union Building 2F, Room 93<br>222 Wangsimni-ro, Seongdong-gu, Seoul</p>
+                    <p>Tel. 02-2220-XXXX</p>
+                    <p>Email. hi-abc@hanyang.ac.kr</p>
+                </div>
+                <div class="footer-column footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="research.html">Research</a></li>
+                        <li><a href="facilities.html">Facilities</a></li>
+                        <li><a href="activities.html">Academic Activities</a></li>
+                        <li><a href="news.html">News</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 HanYang Institute of Advanced BioConvergence (HY-ABC). All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../../js/main.js"></script>
+
+    <!-- Institute Academic Activities event data & modal control -->
+    <script>
+        const HYABC_EVENTS = {
+            'iscb-asia-2026': {
+                title: 'BIOINFO/GIW ISCB-Asia 2026 — HY-ABC Glocal Workshop',
+                date: '2026.11.18 (Tue) 15:45~17:45 · Korean Society for Bioinformatics ISCB-Asia 2026',
+                images: ['../../images/performance/1795591585536_0_169_PPT2x.png'],
+                desc: `<p>A workshop held by the Institute of Advanced BioConvergence GlocalLab as a co-hosted session within the Korean Society for Bioinformatics ISCB-Asia 2026 (BIOINFO/GIW) conference.</p>
+                <p><strong>Session Title</strong><br>HY-ABC Glocal Workshop — Drug Discovery AI Co-Scientist for Self-Driving Lab</p>
+                <ul>
+                    <li>Date: 2026.11.18 (Tue) 15:45~17:45</li>
+                    <li>Presenters: Hyeonbae Jeon and other HY-ABC members</li>
+                    <li>Hosts: Institute of Advanced BioConvergence GlocalLab · Korean Society for Bioinformatics</li>
+                </ul>`
+            },
+            'hyuos-life2': {
+                title: '1st Hanyang University × University of Seoul Life Science Academic Exchange Symposium',
+                date: '2026.10.27 (Tue) 13:30~18:00 · Hanyang University College of Natural Sciences Science Hall',
+                images: ['../../images/activities/hyuos-life2-sym-2026-10.jpg'],
+                desc: `<p>The 1st Academic Exchange Symposium (1st Joint HYUOS LIFE² Symposium) hosted and organized by the Departments of Life Science of Hanyang University × University of Seoul, with the Institute of Advanced BioConvergence as a sponsor and participant.</p>
+                <p><strong>Key Presentations</strong></p>
+                <ul>
+                    <li>Prof. Youngpil Kim — Harnessing Protein Cyclization to Transform Extracellular Vesicles for Theranostics</li>
+                    <li>Prof. Beomsoo Park — Microalgal Synthetic Biology for High-Value Product Development</li>
+                </ul>`
+            },
+            'kist-cabr': {
+                title: 'HY-ABC–KIST(CABR) Joint Research Symposium',
+                date: '2026.11.16 (Mon) 16:30–18:20 · Hanyang University College of Medicine Main Building Room 608',
+                images: ['../../images/activities/kist-cabr-symposium-2026-11.jpg'],
+                desc: `<p>An autumn research symposium (2026 Autumn HY IBB–KIST CABR Joint Research Symposium) co-hosted by the Institute of Advanced BioConvergence and the Center for Advanced Biomolecular Recognition (CABR) of the Korea Institute of Science and Technology (KIST). Centered on Prof. Daewon Jeon and the College of Medicine, it was co-hosted by the Center for Biomedical Innovation Technology and the HY-KIST Department of BioConvergence. (Moderator: Eileen Yoon, Gastroenterology)</p>
+                <p><strong>Program</strong></p>
+                <ul>
+                    <li>Dr. Youngdo Jeong (KIST · HY-KIST Adjunct Professor) — Biomimetic Nanomaterials for Biomedical Applications</li>
+                    <li>Dr. Seungwon Jung (KIST · HY-KIST Adjunct Professor) — Rethinking PCR: Harnessing Light for Faster Diagnostics</li>
+                    <li>Prof. Daewon Jeon (HY IBB · Gastroenterology) — Building a Multi-omics-Based Virtual Laboratory for Fatty Liver Disease</li>
+                    <li>Dr. Hyeyoung Kim (Institute of Medical Innovation Convergence) — Introduction to Liver Organoids and Organoid-Based Research</li>
+                </ul>`
+            },
+            'kickoff': {
+                title: 'GlocalLab Kick-off Meeting',
+                date: '2026.11.4 (Wed) 17:00–18:00 · Natural Sciences Building B119 NatureHall Lecture Room',
+                images: ['../../images/activities/kickoff-2026-11.jpg'],
+                desc: `<p>A kick-off meeting announcing the launch of the Institute of Advanced BioConvergence GlocalLab (hub-type) project. It was held for all participating researchers (participating faculty, dedicated researchers, and graduate students). (Moderator: Prof. Beomsoo Park)</p>
+                <p><strong>Program</strong></p>
+                <ul>
+                    <li>Opening</li>
+                    <li>GlocalLab Project Introduction — Jinwoo Nam, Institute Director</li>
+                    <li>Core Research 1 · Precision Medicine · Innovative Bio New Drugs — Prof. Daewon Jeon (College of Medicine)</li>
+                    <li>Core Research 2 · New Drug Materials · RNA · Peptide Therapeutics — Prof. Youngpil Kim (Department of Life Science)</li>
+                    <li>Project Operation Briefing · Autonomous Lab Call Explanation · Group Photo</li>
+                </ul>`
+            },
+            'cellanome': {
+                title: 'Cellanome–Hanyang University Joint Webinar',
+                date: '2026.10.22 · Online (Zoom)',
+                images: ['../../images/activities/cellanome-webinar-2026-10.jpg'],
+                desc: `<p>An online webinar co-hosted by the Institute of Advanced BioConvergence GlocalLab and Cellanome.</p>
+                <p><strong>Topic</strong><br>Live Cell Dynamics, Same-Cell Imaging and Transcriptomics for Model-Driven Cell Biology</p>
+                <p><strong>Featured Speakers</strong></p>
+                <ul>
+                    <li>Dr. Shawn Levy — Senior Vice President, Scientific Affairs, Cellanome</li>
+                    <li>Dr. Mostafa Ronaghi — Co-founder &amp; Board Member, Cellanome</li>
+                </ul>`
+            },
+            'kbsi-honam': {
+                title: 'HANYANG–KBSI Honam Center Joint Workshop',
+                date: '2026.10.21 (Wed) 15:00–17:00 · College of Natural Sciences B117 Science Hall',
+                images: ['../../images/activities/kbsi-workshop-2026-10.jpg', '../../images/activities/kbsi-workshop.jpg'],
+                desc: `<p>The second-year, second-half workshop of the industry-academia joint research project between the Department of Life Science of Hanyang University and the Honam Center of the Korea Basic Science Institute (KBSI). It was held under the theme "Research on Lipid Droplet-Targeted Treatment of Fatty Liver Disease Using Real-Time Multimodal Imaging." (Organized by: Hanyang BK21-BIO4 Education and Research Team · HY-IBB Institute of Advanced BioConvergence GlocalLab)</p>
+                <p><strong>Program</strong></p>
+                <ul>
+                    <li>Opening Remarks and Greetings — Prof. Youngpil Kim (Department of Life Science) · Director Seongsu Lee (KBSI)</li>
+                    <li>HYU–KBSI Industry-Academia Project Second-Year Performance Report — Hanyang–KBSI Participating Researchers</li>
+                    <li>Nanotechnology for Selective Adsorption and Removal of Lipid Droplets — Prof. Junseok Lee (Department of Chemistry)</li>
+                    <li>Comprehensive Discussion and Joint Research Consultation</li>
+                </ul>
+                <p style="color:#5b6b7b;font-size:13.5px;">※ This collaboration is an ongoing joint research effort with the KBSI Honam Center (Gwangju), held following the 2025.5.29 joint workshop (second image below).</p>`
+            }
+        };
+
+        // Common modal renderer — {title, date, images[], desc(HTML)}
+        function openModalData(e) {
+            if (!e) return;
+            document.getElementById('emTitle').textContent = e.title || '';
+            const dateEl = document.getElementById('emDate');
+            dateEl.textContent = e.date || '';
+            dateEl.style.display = e.date ? '' : 'none';
+            document.getElementById('emDesc').innerHTML = e.desc || '';
+            const imgs = e.images || [];
+            const box = document.querySelector('.event-modal-box');
+            const imgPanel = document.getElementById('emImages');
+            if (imgs.length) {
+                imgPanel.innerHTML = imgs.map(src => `<img src="${src}" alt="${(e.title||'').replace(/"/g,'&quot;')}">`).join('');
+                imgPanel.style.display = '';
+                box.classList.remove('no-images');
+            } else {
+                imgPanel.innerHTML = '';
+                imgPanel.style.display = 'none';
+                box.classList.add('no-images');
+            }
+            const m = document.getElementById('eventModal');
+            m.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        // Institute Academic Activities board cards (data-defined)
+        function openEventModal(id) {
+            openModalData(HYABC_EVENTS[id]);
+        }
+        function closeEventModal() {
+            document.getElementById('eventModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeEventModal(); });
+        // Keyboard accessibility (Enter/Space) for Institute Academic Activities board cards
+        document.querySelectorAll('.event-card[role="button"]').forEach(card => {
+            card.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+            });
+        });
+
+        // General poster cards (International Symposium · Mini Symposium · Annual · Wednesday Seminar · Education Programs)
+        // also show the original poster + description (or image alt if none) in the same modal when clicked
+        document.querySelectorAll('.poster-card').forEach(card => {
+            const img = card.querySelector('.poster-image-wrapper img');
+            if (!img) return;
+            card.style.cursor = 'pointer';
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('role', 'button');
+            const open = () => {
+                const titleEl = card.querySelector('.poster-title');
+                const dateEl = card.querySelector('.poster-date');
+                const title = titleEl ? titleEl.textContent.trim() : '';
+                const date = dateEl ? dateEl.textContent.trim() : '';
+                // Description: prefer data-desc; if none, use image alt after removing the date prefix
+                let desc = card.dataset.desc || '';
+                if (!desc && img.alt) {
+                    const cleaned = img.alt.replace(/^\s*[\d.]+\s*(년)?[^-–]*[-–]\s*/, '').trim();
+                    desc = cleaned ? `<p>${cleaned}</p>` : '';
+                }
+                openModalData({ title, date, images: [img.src], desc });
+            };
+            card.addEventListener('click', open);
+            card.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+            });
+        });
+
+        /* ── Performance management DB integration: automatically add performance items with posters as section cards ──
+           (skips duplicates of existing manual cards by series number, same date, or same title) */
+        (function () {
+            const esc = s => (s == null ? '' : String(s)).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+            const norm = s => (s || '').replace(/\s/g, '').toLowerCase();
+            const hoeOf = s => { const m = (s || '').match(/제\s*\d+\s*회/); return m ? m[0].replace(/\s/g, '') : ''; };
+            const dkey = s => { const m = (s || '').match(/(\d{4})[.\-](\d{1,2})[.\-](\d{1,2})/); return m ? (m[1] + '-' + (+m[2]) + '-' + (+m[3])) : ''; };
+            const fmtDate = s => { const m = (s || '').match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return s || ''; return (m[2] === '01' && m[3] === '01') ? m[1] : (m[1] + '.' + (+m[2]) + '.' + (+m[3])); };
+            const st = document.createElement('style');
+            st.textContent = '.poster-card.db-card{position:relative}.poster-card.db-card .db-chip{position:absolute;top:8px;left:8px;z-index:2;background:rgba(31,78,121,.92);color:#fff;font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px}.poster-card.db-card .poster-title{font-size:.9rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}';
+            document.head.appendChild(st);
+            const wire = card => {
+                const img = card.querySelector('.poster-image-wrapper img'); if (!img) return;
+                card.style.cursor = 'pointer'; card.setAttribute('tabindex', '0'); card.setAttribute('role', 'button');
+                const open = () => {
+                    const t = card.querySelector('.poster-title'), dt = card.querySelector('.poster-date');
+                    openModalData({ title: t ? t.textContent.trim() : '', date: dt ? dt.textContent.trim() : '', images: [img.src], desc: card.dataset.desc || '' });
+                };
+                card.addEventListener('click', open);
+                card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+            };
+            fetch('../../data/activities_items.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(d => {
+                if (!d || !d.items) return;
+                const sig = {};
+                document.querySelectorAll('section[id]').forEach(s => {
+                    sig[s.id] = [];
+                    s.querySelectorAll('.poster-card').forEach(c => {
+                        const t = c.querySelector('.poster-title'), dt = c.querySelector('.poster-date');
+                        sig[s.id].push({ hoe: hoeOf(t && t.textContent), t: norm(t && t.textContent), d: dkey(dt && dt.textContent), el: c });
+                    });
+                });
+                // If an existing card image breaks (404 etc.), automatically replace it with the uploaded poster
+                const heal = (card, poster) => {
+                    const im = card && card.querySelector('.poster-image-wrapper img');
+                    if (!im || !poster) return;
+                    im.addEventListener('error', () => { im.src = poster; }, { once: true });
+                    if (im.complete && im.naturalWidth === 0) im.src = poster;
+                };
+                d.items.forEach(it => {
+                    const sec = document.querySelector('section#' + it.section); if (!sec) return;
+                    const grid = sec.querySelector('[class*="grid"]'); if (!grid) return;
+                    const hh = hoeOf(it.title), tt = norm(it.title), dd = dkey(it.date);
+                    const m = (sig[it.section] || []).find(e =>
+                        (hh && e.hoe === hh) || (dd && e.d && e.d === dd) || (tt && e.t && tt === e.t));
+                    if (m) { heal(m.el, it.poster); return; }  // Card already exists → only fix the broken image
+                    const card = document.createElement('div');
+                    card.className = 'poster-card db-card';
+                    card.dataset.desc = it.summary ? ('<p>' + esc(it.summary) + '</p>') : '';
+                    const dateLine = fmtDate(it.date) + (it.venue ? (' · ' + it.venue) : '');
+                    card.innerHTML =
+                        '<span class="db-chip">Performance</span>' +
+                        '<div class="poster-image-wrapper"><img src="' + esc(it.poster) + '" alt="' + esc(it.title) + '" loading="lazy"></div>' +
+                        '<div class="poster-card-content"><h4 class="poster-title">' + esc(it.title) + '</h4>' +
+                        '<span class="poster-date">' + esc(dateLine) + '</span></div>';
+                    grid.appendChild(card);
+                    (sig[it.section] = sig[it.section] || []).push({ hoe: hh, t: tt, d: dd, el: card });
+                    wire(card);
+                });
+            }).catch(() => { });
+        })();
+    </script>
+<div id="langSwitch" style="position:fixed;top:14px;right:14px;z-index:3000;display:flex;gap:2px;font-size:13px;font-weight:600;background:rgba(255,255,255,.93);border:1px solid #d7dee8;border-radius:20px;padding:3px 4px;box-shadow:0 2px 8px rgba(0,0,0,.14)"><a href="../../pages/activities.html" style="padding:3px 11px;border-radius:16px;text-decoration:none;color:#334155;background:transparent">KO</a><a href="activities.html" style="padding:3px 11px;border-radius:16px;text-decoration:none;color:#fff;background:#1450b6">EN</a></div>
+</body>
+</html>

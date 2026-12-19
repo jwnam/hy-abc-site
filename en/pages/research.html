@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Achievements | Institute of Advanced BioConvergence</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #fafbfc;
+        }
+
+        /* ===== PAGE HEADER WITH BACKGROUND IMAGE ===== */
+        .page-header {
+            position: relative;
+            background: linear-gradient(135deg, rgba(10, 40, 80, 0.85) 0%, rgba(80, 20, 168, 0.85) 100%),
+                        url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1920&q=80') center/cover;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.15), transparent),
+                radial-gradient(2px 2px at 60% 70%, rgba(255, 255, 255, 0.1), transparent),
+                radial-gradient(1px 1px at 50% 50%, rgba(255, 255, 255, 0.2), transparent),
+                radial-gradient(1px 1px at 80% 10%, rgba(255, 255, 255, 0.1), transparent),
+                radial-gradient(2px 2px at 90% 60%, rgba(255, 255, 255, 0.15), transparent),
+                radial-gradient(1px 1px at 30% 80%, rgba(255, 255, 255, 0.1), transparent);
+            background-size: 200% 200%;
+            background-repeat: repeat;
+            pointer-events: none;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .breadcrumb {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb span {
+            margin: 0 0.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .page-header-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== MAIN CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ===== RESEARCH AREAS SECTION ===== */
+        .research-areas-section {
+            padding: 4rem 0;
+            margin-top: 2rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: #0a2850;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            color: #5014a8;
+            margin-bottom: 3rem;
+            font-size: 1rem;
+            font-weight: 500;
+            opacity: 0.85;
+        }
+
+        .research-areas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .research-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            border-top: 4px solid;
+        }
+
+        .research-card:nth-child(1) {
+            border-top-color: #FF6B6B;
+        }
+
+        .research-card:nth-child(2) {
+            border-top-color: #4ECDC4;
+        }
+
+        .research-card:nth-child(3) {
+            border-top-color: #5014a8;
+        }
+
+        .research-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.15);
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .research-card-header {
+            padding: 2rem 2rem 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .research-card-icon {
+            font-size: 2.5rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(80, 20, 168, 0.1) 0%, rgba(79, 205, 196, 0.1) 100%);
+            border-radius: 10px;
+        }
+
+        .research-card-title {
+            font-size: 1.2rem;
+            color: #0a2850;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .research-card-content {
+            padding: 0 2rem 2rem 2rem;
+        }
+
+        .research-card-description {
+            color: #666;
+            line-height: 1.7;
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+
+        /* ===== PUBLICATIONS SECTION ===== */
+        .publications-section {
+            padding: 4rem 0;
+        }
+
+        .publications-container {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        .year-group {
+            margin-bottom: 3rem;
+        }
+
+        .year-heading {
+            font-size: 1.6rem;
+            color: #0a2850;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid #5014a8;
+            font-weight: 700;
+        }
+
+        .publications-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .publications-table thead {
+            background: linear-gradient(135deg, #0a2850 0%, #5014a8 100%);
+            color: white;
+        }
+
+        .publications-table th {
+            padding: 1.2rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        .publications-table th:nth-child(1) {
+            width: 8%;
+            text-align: center;
+        }
+
+        .publications-table th:nth-child(2) {
+            width: 22%;
+        }
+
+        .publications-table th:nth-child(3) {
+            width: 50%;
+        }
+
+        .publications-table th:nth-child(4) {
+            width: 20%;
+        }
+
+        .publications-table td {
+            padding: 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .publications-table tbody tr {
+            transition: all 0.2s ease;
+        }
+
+        .publications-table tbody tr:hover {
+            background-color: #f8f9ff;
+            box-shadow: inset 0 2px 6px rgba(80, 20, 168, 0.08);
+        }
+
+        .publications-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .publications-table td:nth-child(1) {
+            text-align: center;
+            color: #666;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .journal-badge {
+            display: block;
+            color: #0a2850;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .if-badge {
+            display: inline-block;
+            padding: 0.35rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-top: 0.4rem;
+            letter-spacing: 0.5px;
+        }
+
+        .if-badge.high {
+            background-color: #FFE3E3;
+            color: #C92A2A;
+        }
+
+        .if-badge.medium {
+            background-color: #FFF4E3;
+            color: #E67700;
+        }
+
+        .if-badge.standard {
+            background-color: #E3F2FF;
+            color: #0a2850;
+        }
+
+        .article-title {
+            color: #0a2850;
+            font-weight: 500;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .author-info {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .author-role {
+            color: #5014a8;
+            font-weight: 600;
+            display: block;
+            margin-top: 0.2rem;
+        }
+
+        /* ===== RESEARCH PROJECTS SECTION ===== */
+        .research-projects-section {
+            padding: 4rem 0;
+        }
+
+        .projects-timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .project-item {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .project-item::after {
+            content: '';
+            position: absolute;
+            left: 75px;
+            top: 60px;
+            width: 2px;
+            height: calc(100% - 60px);
+            background: linear-gradient(180deg, #5014a8 0%, transparent 100%);
+        }
+
+        .project-item:last-child::after {
+            display: none;
+        }
+
+        .project-year {
+            font-size: 1.5rem;
+            color: #5014a8;
+            font-weight: 700;
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .project-year::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            background: #5014a8;
+            border: 3px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px #5014a8;
+            z-index: 10;
+        }
+
+        .project-content {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
+
+        .project-content h4 {
+            color: #0a2850;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .project-content p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: linear-gradient(135deg, #0a2850 0%, #1a3f70 100%);
+            color: white;
+            padding: 3.5rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h4 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-about {
+            grid-column: 1;
+        }
+
+        .footer-logo {
+            margin-bottom: 1rem;
+        }
+
+        .logo-text {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .logo-subtitle {
+            display: block;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            font-weight: 400;
+        }
+
+        .footer-description {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            opacity: 0.85;
+            margin-top: 1rem;
+        }
+
+        .footer-contact p {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            opacity: 0.85;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: opacity 0.3s;
+            opacity: 0.85;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 1.5rem;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-bottom p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 4rem 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .page-header-subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+
+            .research-areas-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .publications-container {
+                padding: 1.5rem;
+            }
+
+            .publications-table th,
+            .publications-table td {
+                padding: 0.8rem;
+            }
+
+            .publications-table th:nth-child(1) {
+                width: 12%;
+            }
+
+            .publications-table th:nth-child(2) {
+                width: 20%;
+            }
+
+            .publications-table th:nth-child(3) {
+                width: 48%;
+            }
+
+            .publications-table th:nth-child(4) {
+                width: 20%;
+            }
+
+            .if-badge {
+                display: block;
+                margin-top: 0.4rem;
+            }
+
+            .project-item {
+                grid-template-columns: 120px 1fr;
+                gap: 1.5rem;
+            }
+
+            .project-year {
+                font-size: 1.2rem;
+                padding-left: 35px;
+            }
+
+            .project-year::before {
+                width: 14px;
+                height: 14px;
+            }
+
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header {
+                padding: 3rem 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .page-header-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .section-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .publications-table {
+                font-size: 0.8rem;
+            }
+
+            .publications-table th,
+            .publications-table td {
+                padding: 0.6rem;
+            }
+
+            .publications-table th:nth-child(1) {
+                width: 15%;
+            }
+
+            .publications-table th:nth-child(2) {
+                width: 18%;
+            }
+
+            .publications-table th:nth-child(3) {
+                width: 47%;
+            }
+
+            .publications-table th:nth-child(4) {
+                width: 20%;
+            }
+
+            .research-card-header {
+                padding: 1.5rem 1.5rem 0.8rem 1.5rem;
+            }
+
+            .research-card-content {
+                padding: 0 1.5rem 1.5rem 1.5rem;
+            }
+
+            .research-card-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 2rem;
+            }
+
+            .project-item {
+                grid-template-columns: 100px 1fr;
+                gap: 1rem;
+            }
+
+            .project-year {
+                font-size: 1rem;
+                padding-left: 30px;
+            }
+
+            .project-year::before {
+                width: 12px;
+                height: 12px;
+                left: -6px;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .publications-container {
+                padding: 1rem;
+            }
+
+            .footer-grid {
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-main">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="../" class="logo">
+                    <img src="../../images/HY-ABC_EN_logo_2line.png" alt="Institute of Advanced BioConvergence HY-ABC — Institute of Advanced BioConvergence" class="logo-img" style="height:46px;width:auto;">
+                </a>
+            </div>
+            <button class="navbar-toggle" id="navbarToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+            <ul class="navbar-menu" id="navbarMenu">
+                <li class="nav-item dropdown"><a href="about.html" class="nav-link">About</a><ul class="dropdown-menu"><li><a href="about.html#intro">Greeting</a></li><li><a href="about.html#vision">Mission</a></li><li><a href="about.html#history">History</a></li><li><a href="about.html#organization">Organization</a></li></ul></li>
+                <li class="nav-item dropdown">
+                    <a href="glocallab.html" class="nav-link">GlocalLab</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="glocallab.html#overview">Project Overview</a></li>
+                        <li><a href="glocallab.html#strategy">Three Strategies</a></li>
+                        <li><a href="glocallab.html#governance">Governance</a></li>
+                        <li><a href="glocallab.html#groups">Core Research Groups</a></li>
+                        <li><a href="glocallab.html#valley">EAST-ARC Valley</a></li>
+                        <li><a href="glocallab.html#goals">Performance Goals</a></li>
+                        <li><a href="glocallab.html#research-roadmap">Research Roadmap</a></li>
+                        <li><a href="glocallab.html#education-roadmap">Education Roadmap</a></li>
+                        <li><a href="glocallab.html#acknowledgement">Project Acknowledgement</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown"><a href="members.html" class="nav-link">Members</a><ul class="dropdown-menu"><li><a href="members.html#directors">Director</a></li><li><a href="members.html#officers">Steering Committee</a></li><li><a href="members.html#researchers">Participating Researchers</a></li><li><a href="members.html#admin">Administration Team</a></li></ul></li>
+                <li class="nav-item dropdown"><a href="research.html" class="nav-link">Research</a><ul class="dropdown-menu"><li><a href="research.html#publications">Key Publications</a></li><li><a href="research.html#projects">Research Projects</a></li>
+                        <li><a href="research.html#patents">Patents</a></li><li><a href="performance.html">Performance Status</a></li></ul></li>
+                <li class="nav-item dropdown"><a href="facilities.html" class="nav-link">Facilities & Equipment</a><ul class="dropdown-menu"><li><a href="facilities.html#infrastructure">Infrastructure Status</a></li><li><a href="facilities.html#core">Core Facilities</a></li><li><a href="facilities.html#openlab">Open Lab</a></li></ul></li>
+                <li class="nav-item dropdown"><a href="activities.html" class="nav-link">Academic Activities</a><ul class="dropdown-menu"><li><a href="activities.html#symposium">International Symposium</a></li><li><a href="activities.html#minisymposium">Mini Symposium</a></li><li><a href="activities.html#annual">Annual Symposium</a></li><li><a href="activities.html#wedseminar">Life Science Wednesday Seminar</a></li><li><a href="activities.html#seminar">Institute Academic Activities</a></li><li><a href="activities.html#workshop">Education Programs</a></li></ul></li>
+                <li class="nav-item dropdown"><a href="news.html" class="nav-link">News</a><ul class="dropdown-menu"><li><a href="news.html#notice">Notices</a></li>
+                        <li><a href="news.html#press">Press Releases</a></li><li><a href="news.html#mou">MOU</a></li><li><a href="news.html#publications">Publications</a></li></ul></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE HEADER WITH BACKGROUND IMAGE ===== -->
+    <div class="page-header">
+        <div class="page-header-content">
+            <div class="breadcrumb">
+                Home <span>/</span> Research
+            </div>
+            <h1>Research Achievements</h1>
+            <p class="page-header-subtitle">Showcasing the achievements of leading bioconvergence research</p>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="container">
+        <!-- ===== RESEARCH AREAS SECTION ===== -->
+        <section class="research-areas-section">
+            <h2 class="section-title">Research Areas</h2>
+            <p class="section-subtitle">Core research domains of the Institute of Advanced BioConvergence</p>
+
+            <div class="research-areas-grid">
+                <!-- Research Area 1 -->
+                <div class="research-card">
+                    <div class="research-card-header">
+                        <div class="research-card-icon">🧬</div>
+                        <h3 class="research-card-title">Bioinformatics & Genomics</h3>
+                    </div>
+                    <div class="research-card-content">
+                        <p class="research-card-description">
+                            A research area that analyzes genomic data and identifies the causes of disease by leveraging next-generation sequencing (NGS) technologies and advanced bioinformatics algorithms.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Research Area 2 -->
+                <div class="research-card">
+                    <div class="research-card-header">
+                        <div class="research-card-icon">🤖</div>
+                        <h3 class="research-card-title">AI-Based BioConvergence Research</h3>
+                    </div>
+                    <div class="research-card-content">
+                        <p class="research-card-description">
+                            Cutting-edge convergence research that applies artificial intelligence and machine learning technologies to biomedical data to develop innovative diagnostic and therapeutic methods.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Research Area 3 -->
+                <div class="research-card">
+                    <div class="research-card-header">
+                        <div class="research-card-icon">🔬</div>
+                        <h3 class="research-card-title">Clinical & Translational Research</h3>
+                    </div>
+                    <div class="research-card-content">
+                        <p class="research-card-description">
+                            A research area aiming to realize patient-tailored precision medicine through translational research that applies basic research achievements to actual clinical treatment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PUBLICATIONS SECTION ===== -->
+        <section class="publications-section" id="publications">
+            <h2 class="section-title">Key Publications</h2>
+            <p class="section-subtitle">Papers with IF 5 or higher in which the Institute's key members (Director, Research Group Leaders, Steering Committee, Secretary, participating full-time faculty) are <strong>lead authors (1st / Corresponding)</strong> (2023–present, updated monthly based on PubMed) · <span class="src-badge inst">Institute</span> affiliation listed to the Institute · <span class="src-badge fund">Grant-funded</span> acknowledging Institute / GlocalLab projects</p>
+
+            <style>
+                .if-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+                .if-filter-label{font-weight:700;color:#0a2850;margin-right:4px}
+                .if-btn{border:1px solid #dbe7f5;background:#fff;color:#1560bd;font-weight:600;font-size:14px;padding:7px 16px;border-radius:20px;cursor:pointer;transition:all .15s}
+                .if-btn:hover{background:#eef4fb}
+                .if-btn.active{background:#1560bd;color:#fff;border-color:#1560bd}
+                .if-count{margin-left:auto;color:#5b6b7b;font-size:13px}
+                .if-badge.t20{background:#0a2850;color:#fff}
+                .if-badge.t10{background:#1560bd;color:#fff}
+                .if-badge.t5{background:#00a8a8;color:#fff}
+                .src-badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:6px;vertical-align:middle}
+                .src-badge.inst{background:#eaf5ff;color:#1560bd;border:1px solid #bcdcff}
+                .src-badge.fund{background:#fff3e0;color:#b06a00;border:1px solid #ffdca8}
+            </style>
+            <div class="if-filter" id="ifFilter">
+                <span class="if-filter-label">IF Filter</span>
+                <button class="if-btn active" data-min="0">All</button>
+                <button class="if-btn" data-min="5">IF ≥ 5</button>
+                <button class="if-btn" data-min="10">IF ≥ 10</button>
+                <button class="if-btn" data-min="20">IF ≥ 20</button>
+                <span class="if-count" id="ifCount"></span>
+            </div>
+
+            <div class="publications-container">
+                <!-- 2026 Papers -->
+                <div class="year-group">
+                    <div class="year-heading">2026</div>
+                    <table class="publications-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Journal</th>
+                                <th>Title</th>
+                                <th>Author (Role)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2026</td>
+                                <td>
+                                    <div class="journal-badge">Gut</div>
+                                    <span class="if-badge">IF 23.0</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Cryptogenic steatotic liver disease: a lean phenotype associated with increased liver-related mortality</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Daewon Jeon<span class="author-role">Group Leader · Corresponding</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2026</td>
+                                <td>
+                                    <div class="journal-badge">American Journal of Gastroenterology</div>
+                                    <span class="if-badge">IF 14.9</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Alcohol-Use Trajectories and Major Adverse Liver Outcomes in MetALD: A Nationwide Longitudinal Cohort Study</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Daewon Jeon<span class="author-role">Group Leader · Corresponding</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2026</td>
+                                <td>
+                                    <div class="journal-badge">Advanced Science</div>
+                                    <span class="if-badge">IF 14.3</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Developmentally Guided Differentiation of Ventral Midbrain Dopaminergic Cells Validated in Proteopathy-Based Parkinson's Disease Models</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Jaewon Cho<span class="author-role">Participating Full-time · Corresponding</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2026</td>
+                                <td>
+                                    <div class="journal-badge">Clinical and Molecular Hepatology</div>
+                                    <span class="if-badge">IF 14.0</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Alcohol-Aware Risk Stratification and Subtype-Specific Care Pathways Across MASLD, MetALD, and ALD</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Daewon Jeon<span class="author-role">Group Leader · Corresponding</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2026</td>
+                                <td>
+                                    <div class="journal-badge">Clinical Gastroenterology and Hepatology</div>
+                                    <span class="if-badge">IF 11.6</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Rule-Out Cutoff of Two-Dimensional Shear Wave Elastography for Significant Fibrosis in MASLD</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Daewon Jeon<span class="author-role">Group Leader · Corresponding</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2026</td>
+                                <td>
+                                    <div class="journal-badge">Environmental Science &amp; Technology</div>
+                                    <span class="if-badge">IF 11.4</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Core Microbiota Drives Host-Specific Growth Enhancement: Evidence in a Harmful Algal Bloom Causing Dinoflagellate</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Bumsu Park<span class="author-role">Subproject Lead · Corresponding</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2026</td>
+                                <td>
+                                    <div class="journal-badge">Journal of the National Cancer Institute</div>
+                                    <span class="if-badge">IF 9.9</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Association between smoking habits and breast density, changes in breast density, and breast cancer in Asian women</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Boyoung Park<span class="author-role">Steering Committee · 1st author</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2026</td>
+                                <td>
+                                    <div class="journal-badge">EMBO Molecular Medicine</div>
+                                    <span class="if-badge">IF 9.0</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Costimulation loss enhances IL-2-driven Treg generation by PI3K-STAT3 inhibition in CNS autoimmunity</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Je-Min Choi<span class="author-role">Steering Committee · Corresponding</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2026</td>
+                                <td>
+                                    <div class="journal-badge">Diabetologia</div>
+                                    <span class="if-badge">IF 8.4</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Baseline and longitudinal joint associations of alcohol consumption and obesity with diabetes risk</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Boyoung Park<span class="author-role">Steering Committee · Corresponding</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2026</td>
+                                <td>
+                                    <div class="journal-badge">ACS Sensors</div>
+                                    <span class="if-badge">IF 8.2</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Cut-and-Bind Colorimetric Detection of Viral and Non-Coding RNAs Using CRISPR/Cas12a with Zinc Finger-Facilitated Gold Nanoparticle Assembly</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Youngpil Kim<span class="author-role">Group Leader · Corresponding</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2026</td>
+                                <td>
+                                    <div class="journal-badge">Harmful Algae</div>
+                                    <span class="if-badge">IF 5.8</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Contrasting growth phase-dependent microbiota dynamics between dinoflagellates and diatoms</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Bumsu Park<span class="author-role">Subproject Lead · Corresponding</span><span class="src-badge inst">Institute</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2026</td>
+                                <td>
+                                    <div class="journal-badge">International Journal of Cancer</div>
+                                    <span class="if-badge">IF 5.7</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Family History of Cancer and Risks of Concordant and Discordant Cancers: A Nationwide Cohort Study of Korean Women</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Boyoung Park<span class="author-role">Steering Committee · Corresponding</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2026</td>
+                                <td>
+                                    <div class="journal-badge">Nutrients</div>
+                                    <span class="if-badge">IF 5.9</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">VSL#3 Co-Administration Is Associated with Altered Early-Phase Obeticholic Acid Exposure in MASLD Mice</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Daewon Jeon<span class="author-role">Group Leader · Corresponding</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2026</td>
+                                <td>
+                                    <div class="journal-badge">Radiology: Imaging Cancer</div>
+                                    <span class="if-badge">IF 5.0</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Longitudinal Mammographic Breast Density Changes and Associated Factors in Older Korean Women</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Boyoung Park<span class="author-role">Steering Committee · Corresponding</span></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 2025 Papers -->
+                <div class="year-group">
+                    <div class="year-heading">2025</div>
+                    <table class="publications-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Journal</th>
+                                <th>Title</th>
+                                <th>Author (Role)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2025</td>
+                                <td>
+                                    <div class="journal-badge">Nature Communications</div>
+                                    <span class="if-badge">IF 15.7</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Th1-poised naive CD4 T cell subpopulation reflects anti-tumor immunity and autoimmune disease</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Je-Min Choi<span class="author-role">Steering Committee · Corresponding</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2025</td>
+                                <td>
+                                    <div class="journal-badge">Small Methods</div>
+                                    <span class="if-badge">IF 12.0</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Improving HER2 Diagnostics with Digital Real-Time PCR for Ultrafast, Precise Prediction of Anti-HER2 Therapy Response in Breast Cancer</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Jungyeon Lee<span class="author-role">Full-time Faculty · Corresponding</span><span class="src-badge inst">Institute</span></div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>2025</td>
+                                <td>
+                                    <div class="journal-badge">Bioactive Materials</div>
+                                    <span class="if-badge">IF 18.0</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Immunoregulatory protein-hybrid extracellular vesicles via self-loadable backbone cyclization for oral inflammatory bowel disease therapy</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Youngpil Kim<span class="author-role">Group Leader · Corresponding</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2025</td>
+                                <td>
+                                    <div class="journal-badge">Biotechnology Advances</div>
+                                    <span class="if-badge">IF 12.5</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Engineering cyclized biomolecules for advanced diagnostic and therapeutic applications</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Youngpil Kim<span class="author-role">Group Leader · Corresponding</span></div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>2025</td>
+                                <td>
+                                    <div class="journal-badge">Mol Ther Nucleic Acids</div>
+                                    <span class="if-badge">IF 7.9</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">shRNAI: A deep neural network for the design of highly potent shRNAs</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Jin-Wu Nam<span class="author-role">Director · Corresponding</span><span class="src-badge inst">Institute</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2025</td>
+                                <td>
+                                    <div class="journal-badge">Cell Death Discovery</div>
+                                    <span class="if-badge">IF 7.0</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">O-GlcNAcylation of NONO regulates paraspeckle component assembly and contributes to colon cancer cell proliferation</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Jin-Wu Nam<span class="author-role">Director · Co-corresponding</span></div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>2025</td>
+                                <td>
+                                    <div class="journal-badge">BRITISH MEDICAL JOURNAL</div>
+                                    <span class="if-badge high">IF 93.7</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Trajectories of breast density change over time and subsequent breast cancer risk: longitudinal study</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Boyoung Park<span class="author-role">Steering Committee</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2025</td>
+                                <td>
+                                    <div class="journal-badge">Gastroenterology</div>
+                                    <span class="if-badge medium">IF 25.1</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Preventive Effect of Helicobacter pylori Treatment on Gastric Cancer Incidence and Mortality: A Korean Population Study</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Boyoung Park<span class="author-role">Steering Committee</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2025</td>
+                                <td>
+                                    <div class="journal-badge">Advanced Materials</div>
+                                    <span class="if-badge medium">IF 26.8</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">MUTE-Seq: An Ultrasensitive Method for Detecting Low-Frequency Mutations in cfDNA With Engineered Advanced-Fidelity FnCas9</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Heonseok Kim<span class="author-role">Affiliated Faculty</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2025</td>
+                                <td>
+                                    <div class="journal-badge">Biosensors &amp; Bioelectronics</div>
+                                    <span class="if-badge">IF 12.5</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Gold nanoparticle-facilitated assembly via supernatant transfer as a colorimetric SELEX and sensing platform for cortisol</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Youngpil Kim<span class="author-role">Group Leader · Corresponding</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2025</td>
+                                <td>
+                                    <div class="journal-badge">Materials Today Bio</div>
+                                    <span class="if-badge">IF 8.2</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Y-shaped trivalent aptamer for targeted visualization and tracking of reprogrammed astrocytes</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Youngpil Kim<span class="author-role">Group Leader · Corresponding</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2025</td>
+                                <td>
+                                    <div class="journal-badge">Harmful Algae</div>
+                                    <span class="if-badge">IF 5.8</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Growth enhancement of harmful dinoflagellate Prorocentrum cordatum by bacterial community shifts driven by dissolved organic matter derived from raphidophyte Heterosigma akashiwo</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Bumsu Park<span class="author-role">Subproject Lead · Corresponding</span></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 2024 Papers -->
+                <div class="year-group">
+                    <div class="year-heading">2024</div>
+                    <table class="publications-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Journal</th>
+                                <th>Title</th>
+                                <th>Author (Role)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2024</td>
+                                <td>
+                                    <div class="journal-badge">Experimental & Molecular Medicine</div>
+                                    <span class="if-badge">IF 9.5</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Optimal design of synthetic circular RNAs</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Jin-Wu Nam<span class="author-role">Director · Corresponding</span><span class="src-badge inst">Institute</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2024</td>
+                                <td>
+                                    <div class="journal-badge">eLife</div>
+                                    <span class="if-badge">IF 6.4</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Comparative interactome analysis of α-arrestin families in human and Drosophila</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Jin-Wu Nam<span class="author-role">Director · Corresponding</span><span class="src-badge inst">Institute</span></div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>2024</td>
+                                <td>
+                                    <div class="journal-badge">Nature</div>
+                                    <span class="if-badge high">IF 50.5</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Drosophila immune cells transport oxygen through PPO2 protein phase transition</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Jiwon Shim<span class="author-role">Institute Director</span><span class="src-badge inst">Institute</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2024</td>
+                                <td>
+                                    <div class="journal-badge">Nature Biotechnology</div>
+                                    <span class="if-badge high">IF 33.1</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Direct measurement of engineered cancer mutations and their transcriptional phenotypes in single cells</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Heonseok Kim<span class="author-role">Secretary</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2024</td>
+                                <td>
+                                    <div class="journal-badge">Journal of Hepatology</div>
+                                    <span class="if-badge medium">IF 26.8</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Diagnostic performance of non-invasive tests in patients with MetALD in a health check-up cohort</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Daewon Jeon<span class="author-role">Group Leader</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2024</td>
+                                <td>
+                                    <div class="journal-badge">Experimental &amp; Molecular Medicine</div>
+                                    <span class="if-badge">IF 9.5</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Recent advances in CRISPR-based functional genomics for the study of disease-associated genetic variants</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Heonseok Kim<span class="author-role">Secretary · 1st author</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2024</td>
+                                <td>
+                                    <div class="journal-badge">Harmful Algae</div>
+                                    <span class="if-badge">IF 5.8</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Potential siderophore-dependent mutualism in the harmful dinoflagellate Alexandrium pacificum (Group IV) and bacterium Photobacterium sp. TY1-4 under iron-limited conditions</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Bumsu Park<span class="author-role">Subproject Lead · Corresponding</span></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 2023 Papers -->
+                <div class="year-group">
+                    <div class="year-heading">2023</div>
+                    <table class="publications-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Journal</th>
+                                <th>Title</th>
+                                <th>Author (Role)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2023</td>
+                                <td>
+                                    <div class="journal-badge">Briefings in Bioinformatics</div>
+                                    <span class="if-badge">IF 6.8</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Clustering malignant cell states using universally variable genes</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Jin-Wu Nam<span class="author-role">Director · Corresponding</span><span class="src-badge inst">Institute</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2023</td>
+                                <td>
+                                    <div class="journal-badge">Briefings in Bioinformatics</div>
+                                    <span class="if-badge">IF 6.8</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Toward the functional interpretation of somatic structural variations: bulk- and single-cell approaches</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Jin-Wu Nam<span class="author-role">Director · Corresponding</span><span class="src-badge inst">Institute</span></div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>2023</td>
+                                <td>
+                                    <div class="journal-badge">Nature Biomedical Engineering</div>
+                                    <span class="if-badge medium">IF 26.3</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Ultrafast prediction of somatic structural variations by filtering out reads matched to pan-genome k-mer sets</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Jin-Wu Nam<span class="author-role">Institute Director</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2023</td>
+                                <td>
+                                    <div class="journal-badge">Journal of Hepatology</div>
+                                    <span class="if-badge medium">IF 26.8</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Letter to the Editor: Is lifestyle modification effective for individuals with high fibrosis-4 index without an additional second-tier test?</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Daewon Jeon<span class="author-role">Group Leader</span></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2023</td>
+                                <td>
+                                    <div class="journal-badge">Frontiers in Immunology</div>
+                                    <span class="if-badge">IF 5.7</span>
+                                </td>
+                                <td>
+                                    <div class="article-title">Alleviating psoriatic skin inflammation through augmentation of Treg cells via CTLA-4 signaling peptide</div>
+                                </td>
+                                <td>
+                                    <div class="author-info">Prof. Je-Min Choi<span class="author-role">Steering Committee · Corresponding</span></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <script>
+        (function(){
+            var filter=document.getElementById('ifFilter');
+            if(!filter) return;
+            var btns=filter.querySelectorAll('.if-btn');
+            var groups=document.querySelectorAll('#publications .year-group');
+            var countEl=document.getElementById('ifCount');
+            function parseIF(tr){
+                var b=tr.querySelector('.if-badge');
+                if(!b) return 0;
+                var m=b.textContent.replace(/,/g,'').match(/([\d.]+)/);
+                return m?parseFloat(m[1]):0;
+            }
+            // Automatically assign badge color tier (t20/t10/t5) based on IF value
+            document.querySelectorAll('#publications .if-badge').forEach(function(b){
+                var m=b.textContent.replace(/,/g,'').match(/([\d.]+)/); var v=m?parseFloat(m[1]):0;
+                b.classList.remove('t20','t10','t5');
+                if(v>=20)b.classList.add('t20'); else if(v>=10)b.classList.add('t10'); else if(v>=5)b.classList.add('t5');
+            });
+            function apply(min){
+                var total=0;
+                groups.forEach(function(g){
+                    var gv=0;
+                    g.querySelectorAll('tbody tr').forEach(function(tr){
+                        var ok=parseIF(tr)>=min; tr.style.display=ok?'':'none'; if(ok){gv++;total++;}
+                    });
+                    g.style.display=gv?'':'none';
+                });
+                if(countEl) countEl.textContent='Total '+total+' papers';
+            }
+            btns.forEach(function(b){ b.addEventListener('click',function(){
+                btns.forEach(function(x){x.classList.remove('active');}); b.classList.add('active');
+                apply(parseFloat(b.dataset.min));
+            }); });
+            apply(0);
+        })();
+        </script>
+
+        <!-- ===== PATENTS SECTION ===== -->
+        <section class="publications-section" id="patents">
+            <h2 class="section-title">Patents</h2>
+            <p class="section-subtitle">Patents by the Institute's key members · by year (2023–present) · Domestic/PCT/Overseas · Status: Filed·Granted (PCT is In Progress)</p>
+            <style>
+                .pat-table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+                .pat-table thead{background:linear-gradient(135deg,#0a2850,#5014a8);color:#fff}
+                .pat-table th{padding:1rem;text-align:left;font-size:.95rem}
+                .pat-table th:nth-child(3),.pat-table th:nth-child(4){width:10%}
+                .pat-table td{padding:.9rem 1rem;border-bottom:1px solid #eef2f7;font-size:.92rem;vertical-align:top}
+                .pat-person{font-weight:700;color:#0a2850} .pat-role{font-size:11px;color:#5014a8}
+                .pat-title{color:#0a2850;text-decoration:none;font-weight:500} .pat-title:hover{color:#1560bd;text-decoration:underline}
+                .pat-num{font-size:12px;color:#8a97a5;margin-top:2px}
+                .pat-jur{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:6px;color:#fff}
+                .pat-jur.kr{background:#0a2850} .pat-jur.pct{background:#00a8a8} .pat-jur.abroad{background:#1560bd}
+                .pat-status{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:6px;border:1px solid}
+                .pat-status.apply{background:#eef2f7;color:#5b6b7b;border-color:#dbe7f5}
+                .pat-status.grant{background:#e7f7ee;color:#128a4e;border-color:#b8e6cd}
+                .pat-status.pct{background:#fff3e0;color:#b06a00;border-color:#ffdca8}
+                .pat-note{color:#8a97a5;font-size:12px;margin-top:14px}
+            </style>
+            <div class="publications-container">
+                <div class="year-group">
+                    <div class="year-heading">2026 <span style="font-size:13px;color:#8a97a5;font-weight:500">(5 items)</span></div>
+                    <table class="pat-table">
+                        <thead>
+                            <tr><th>Inventor (Role)</th><th>Title / Number</th><th>Jurisdiction</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="pat-person">Jin-Wu Nam</span> <span class="pat-role">Director</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/patent/US20260134995A1/en" target="_blank" rel="noopener">Analysis method based on de novo structural variation and hardware apparatus</a><div class="pat-num">US20260134995A1</div></td>
+                                <td><span class="pat-jur abroad">Overseas</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Dongho Choi</span> <span class="pat-role">Steering Committee</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/patent/KR20260020314A/en" target="_blank" rel="noopener">CRISPR-Cas9-based biliary tract cancer organoid derived from human chemically derived hepatic progenitor cells (hCdHs)</a><div class="pat-num">KR20260020314A</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Dongho Choi</span> <span class="pat-role">Steering Committee</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/patent/US20260036570A1/en" target="_blank" rel="noopener">Biliary tract cancer organoid derived from hCdHs</a><div class="pat-num">US20260036570A1</div></td>
+                                <td><span class="pat-jur abroad">Overseas</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Dongho Choi</span> <span class="pat-role">Steering Committee</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/patent/KR20260004652A/en" target="_blank" rel="noopener">Organoid derived from human chemically derived hepatic progenitor cells, manufacturing method and use</a><div class="pat-num">KR20260004652A</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Dongho Choi</span> <span class="pat-role">Steering Committee</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/patent/KR20260045927A/en" target="_blank" rel="noopener">Patient-customized 3D-printed nanofiber-coated silicone stent for cell therapy of biliary anastomosis</a><div class="pat-num">KR20260045927A</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="year-group">
+                    <div class="year-heading">2025 <span style="font-size:13px;color:#8a97a5;font-weight:500">(13 items)</span></div>
+                    <table class="pat-table">
+                        <thead>
+                            <tr><th>Inventor (Role)</th><th>Title / Number</th><th>Jurisdiction</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="pat-person">Jungyeon Lee</span> <span class="pat-role">Full-time Faculty</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/?q=1020250022231" target="_blank" rel="noopener">Breast cancer detection method and breast cancer detection kit</a><div class="pat-num">10-2025-0022231</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td><span class="pat-person">Jin-Wu Nam</span> <span class="pat-role">Director</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/patent/EP4579668A1/en" target="_blank" rel="noopener">Method and device for evaluating efficiency of candidate shRNA for RNA interference</a><div class="pat-num">EP4579668A1</div></td>
+                                <td><span class="pat-jur abroad">Overseas</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Sang-Cheol Bae</span> <span class="pat-role">Steering Committee</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/patent/KR20250103380A/en" target="_blank" rel="noopener">Biomarker for predicting systemic lupus erythematosus flare</a><div class="pat-num">KR20250103380A</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Sang-Cheol Bae</span> <span class="pat-role">Steering Committee</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/patent/WO2025143577A1/en" target="_blank" rel="noopener">Biomarker for predicting systemic lupus erythematosus flare</a><div class="pat-num">WO2025143577A1</div></td>
+                                <td><span class="pat-jur pct">PCT</span></td>
+                                <td><span class="pat-status pct">In Progress</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Sang-Cheol Bae</span> <span class="pat-role">Steering Committee</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/patent/KR20250093238A/en" target="_blank" rel="noopener">Method for converting single nucleotide polymorphism information of a personal genome into an image</a><div class="pat-num">KR20250093238A</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Sang-Cheol Bae</span> <span class="pat-role">Steering Committee</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/patent/KR20250084347A/en" target="_blank" rel="noopener">Composition for treating autoimmune disease comprising ingenol-3-angelate-treated stem cells</a><div class="pat-num">KR20250084347A</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Dongho Choi</span> <span class="pat-role">Steering Committee</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/patent/KR20250112528A/en" target="_blank" rel="noopener">3D-printed artificial bile duct and manufacturing method thereof</a><div class="pat-num">KR20250112528A</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Dongho Choi</span> <span class="pat-role">Steering Committee</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/patent/US20250229006A1/en" target="_blank" rel="noopener">3D Printed Artificial Bile Ducts and Manufacturing Method Thereof</a><div class="pat-num">US20250229006A1</div></td>
+                                <td><span class="pat-jur abroad">Overseas</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Dongho Choi</span> <span class="pat-role">Steering Committee</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/patent/KR20250057593A/en" target="_blank" rel="noopener">Monoclonal antibody against liver stem cells and use thereof</a><div class="pat-num">KR20250057593A</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Dongho Choi</span> <span class="pat-role">Steering Committee</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/patent/WO2025084911A1/en" target="_blank" rel="noopener">Monoclonal antibody against liver stem cells and use thereof</a><div class="pat-num">WO2025084911A1</div></td>
+                                <td><span class="pat-jur pct">PCT</span></td>
+                                <td><span class="pat-status pct">In Progress</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Dongho Choi</span> <span class="pat-role">Steering Committee</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/patent/KR20250021139A/en" target="_blank" rel="noopener">Anti-PODXL monoclonal antibody and use thereof</a><div class="pat-num">KR20250021139A</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Youngpil Kim</span> <span class="pat-role">Group Leader</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/?q=1020250063834" target="_blank" rel="noopener">Zinc finger protein-mediated gold nanoparticle colorimetric target detection method</a><div class="pat-num">10-2025-0063834</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Je-Min Choi</span> <span class="pat-role">Steering Committee</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/?q=1020250017950" target="_blank" rel="noopener">Thieno[3.2-d]pyrimidin-one derivative composition for treating autoimmune disease</a><div class="pat-num">10-2025-0017950</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="year-group">
+                    <div class="year-heading">2024 <span style="font-size:13px;color:#8a97a5;font-weight:500">(6 items)</span></div>
+                    <table class="pat-table">
+                        <thead>
+                            <tr><th>Inventor (Role)</th><th>Title / Number</th><th>Jurisdiction</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="pat-person">Jungyeon Lee</span> <span class="pat-role">Full-time Faculty</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/?q=1020240138461" target="_blank" rel="noopener">Composition for cancer diagnosis using digital PCR and method for providing cancer diagnostic information (HER2)</a><div class="pat-num">10-2024-0138461</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td><span class="pat-person">Jin-Wu Nam</span> <span class="pat-role">Director</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/?q=1020240159596" target="_blank" rel="noopener">Method and analysis apparatus for detecting de novo structural variations</a><div class="pat-num">10-2024-0159596</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Jin-Wu Nam</span> <span class="pat-role">Director</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/?q=1020240057619" target="_blank" rel="noopener">Method for detecting de novo mutations in incomplete trios with missing parental information</a><div class="pat-num">10-2024-0057619</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Youngpil Kim</span> <span class="pat-role">Group Leader</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/?q=1020240058782" target="_blank" rel="noopener">Multifunctional particle and complex for near-infrared imaging-guided and photothermal therapy</a><div class="pat-num">10-2024-0058782</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Youngpil Kim</span> <span class="pat-role">Group Leader</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/?q=1020240150905" target="_blank" rel="noopener">Ultrafast DNA aptamer selection method using gold nanoparticles</a><div class="pat-num">10-2024-0150905</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Eunsun Jin</span> <span class="pat-role">Full-time Faculty</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/?q=1020240054815" target="_blank" rel="noopener">Chlamydomonas reinhardtii mutant strain with enhanced keto-carotenoid production capacity</a><div class="pat-num">10-2024-0054815</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="year-group">
+                    <div class="year-heading">2023 <span style="font-size:13px;color:#8a97a5;font-weight:500">(7 items)</span></div>
+                    <table class="pat-table">
+                        <thead>
+                            <tr><th>Inventor (Role)</th><th>Title / Number</th><th>Jurisdiction</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="pat-person">Jung Wook Hwang</span> <span class="pat-role">Full-time Faculty</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/?q=1020230175552" target="_blank" rel="noopener">LIN28A·UPF1 protein interaction inhibitor and composition/method for promoting stem cell differentiation</a><div class="pat-num">10-2023-0175552</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+
+                            <tr>
+                                <td><span class="pat-person">Jin-Wu Nam</span> <span class="pat-role">Director</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/?q=1020230116096" target="_blank" rel="noopener">Nucleotide composition and method comprising a 5' untranslated region for enhanced gene expression</a><div class="pat-num">10-2023-0116096</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status grant">Granted</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Jin-Wu Nam</span> <span class="pat-role">Director</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/?q=1020230110772" target="_blank" rel="noopener">Method and analysis apparatus for predicting translation efficiency of mRNA vaccines</a><div class="pat-num">10-2023-0110772</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Jin-Wu Nam</span> <span class="pat-role">Director</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/?q=1020230110104" target="_blank" rel="noopener">Method and device for evaluating the efficiency of candidate shRNAs used in RNA interference</a><div class="pat-num">10-2023-0110104</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Youngpil Kim</span> <span class="pat-role">Group Leader</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/?q=1020230059637" target="_blank" rel="noopener">Protein-upconversion nanoparticle complex for cancer-targeted photodynamic therapy and manufacturing method</a><div class="pat-num">10-2023-0059637</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status grant">Granted</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Youngpil Kim</span> <span class="pat-role">Group Leader</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/?q=1020230158140" target="_blank" rel="noopener">Manufacturing method of cyclic protein and its application (Cyclic protein)</a><div class="pat-num">10-2023-0158140</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                            <tr>
+                                <td><span class="pat-person">Daewon Jeon</span> <span class="pat-role">Group Leader</span></td>
+                                <td><a class="pat-title" href="https://patents.google.com/?q=1020230127905" target="_blank" rel="noopener">Novel compound and pharmaceutical composition inhibiting necroptosis (necroptosis inhibitor)</a><div class="pat-num">10-2023-0127905</div></td>
+                                <td><span class="pat-jur kr">Domestic</span></td>
+                                <td><span class="pat-status apply">Filed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="pat-note">※ Sources: domestic KIPRIS (inventor/applicant Hanyang University Industry-University Cooperation Foundation, searched by Korean title) + Google Patents (overseas/PCT, searched by English title). Additional personnel will be reflected sequentially.</p>
+            </div>
+        </section>
+
+        <!-- ===== RESEARCH PROJECTS SECTION ===== -->
+        <section class="research-projects-section" id="projects">
+            <h2 class="section-title">Research Projects</h2>
+            <p class="section-subtitle">Major ongoing research projects</p>
+
+            <div class="projects-timeline">
+                <div class="project-item">
+                    <div class="project-year">2026</div>
+                    <div class="project-content">
+                        <h4>Development of personalized treatment strategies based on precision medicine</h4>
+                        <p>Development and clinical validation of personalized treatment methods for cancer patients through AI-based genomic analysis</p>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-year">2025</div>
+                    <div class="project-content">
+                        <h4>Discovery and validation of novel biomarkers</h4>
+                        <p>Discovery of novel disease-related biomarkers using advanced bioinformatics techniques and research on their clinical application</p>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-year">2024</div>
+                    <div class="project-content">
+                        <h4>Building an integrated bio-big-data analysis platform</h4>
+                        <p>Development of a cloud-based platform capable of integrated analysis of biomedical data from various sources</p>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-year">2023</div>
+                    <div class="project-content">
+                        <h4>Development of a machine learning-based disease diagnosis model</h4>
+                        <p>Building a high-accuracy disease-diagnosis AI model using clinical data and genomic information</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-column footer-about">
+                <div class="footer-logo">
+                    <span class="logo-subtitle">HY-IBB</span>
+                    <span class="logo-text">Hanyang Institute of Advanced BioConvergence</span>
+                </div>
+                <p class="footer-description">An institute affiliated with Hanyang University that leads data-driven bioconvergence research by integrating bio-big-data and AI technologies.</p>
+            </div>
+            <div class="footer-column footer-contact">
+                <h4>Contact</h4>
+                <p>Room 93, 2nd Floor, Student Union Building, Hanyang University<br>222 Wangsimni-ro, Seongdong-gu, Seoul</p>
+                <p>Tel. 02-2220-XXXX<br>Email. hi-abc@hanyang.ac.kr</p>
+            </div>
+            <div class="footer-column footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="research.html">Research Achievements</a></li>
+                    <li><a href="facilities.html">Facilities</a></li>
+                    <li><a href="activities.html">Academic Activities</a></li>
+                    <li><a href="news.html">News</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 HanYang Institute of Advanced BioConvergence (HY-ABC). All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../../js/main.js"></script>
+<div id="langSwitch" style="position:fixed;top:14px;right:14px;z-index:3000;display:flex;gap:2px;font-size:13px;font-weight:600;background:rgba(255,255,255,.93);border:1px solid #d7dee8;border-radius:20px;padding:3px 4px;box-shadow:0 2px 8px rgba(0,0,0,.14)"><a href="../../pages/research.html" style="padding:3px 11px;border-radius:16px;text-decoration:none;color:#334155;background:transparent">KO</a><a href="research.html" style="padding:3px 11px;border-radius:16px;text-decoration:none;color:#fff;background:#1450b6">EN</a></div>
+</body>
+</html>
