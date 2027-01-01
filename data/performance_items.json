@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T14:23:56",
-  "count": 97,
+  "generated_at": "2027-01-01T14:32:49",
+  "count": 98,
   "items": [
     {
       "id": 97,
@@ -203,6 +203,29 @@
           "kind": "image",
           "url": "../images/performance/1795620162508_0_--_.jpg",
           "name": "서울시립대-한양대-차세대생명과학 학술교류.jpg"
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "group": "external",
+      "group_label": "대외활동 성과",
+      "category": "기업 컨설팅(자문)",
+      "title": "EAST-ARC Valley 참여기업 컨설팅",
+      "performers": [
+        "남진우"
+      ],
+      "date": "2026-10-23",
+      "year": 2026,
+      "center": "가상실험실센터 (AI 가상실험실 기반센터)",
+      "summary": "mRNA 구조체 설계 기술 관련 자문- 김태형 대표, 양보경 이사 참석. mRNA 구조체 설계 및 암백신 개발 기술 동향 및 협력 논의. codon최적화 5utr, 3'utr dependency 반영 방향",
+      "content_full": "mRNA 구조체 설계 기술 관련 자문- 김태형 대표, 양보경 이사 참석. mRNA 구조체 설계 및 암백신 개발 기술 동향 및 협력 논의. codon최적화 5utr, 3'utr dependency 반영 방향",
+      "extra": {},
+      "evidence": [
+        {
+          "kind": "doc",
+          "url": "../images/performance/1798781569520_0_NDA_-.hwpx",
+          "name": "붙임. 비밀유지계약서(NDA)_한양대-바이오넥서스(주).hwpx"
         }
       ]
     },
