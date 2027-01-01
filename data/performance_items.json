@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T14:23:09",
-  "count": 96,
+  "generated_at": "2027-01-01T14:23:56",
+  "count": 97,
   "items": [
     {
       "id": 97,
@@ -373,6 +373,29 @@
         {
           "kind": "doc",
           "url": "../images/performance/1798780767285_0_NDA_-.hwpx",
+          "name": "붙임. 비밀유지계약서(NDA)_한양대-바이오넥서스(주).hwpx"
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "group": "external",
+      "group_label": "대외활동 성과",
+      "category": "기업 컨설팅(자문)",
+      "title": "EAST-ARC Valley 참여기업 컨설팅",
+      "performers": [
+        "남진우"
+      ],
+      "date": "2026-09-25",
+      "year": 2026,
+      "center": "가상실험실센터 (AI 가상실험실 기반센터)",
+      "summary": "바이오넥서스 AI과학자 동향 자문 - 김태형 대표, 양보경 이사 참석. biomni, claude science, chatgpt, 구글 co-scientist 관련 동향 및 국내 현황 논의",
+      "content_full": "바이오넥서스 AI과학자 동향 자문 - 김태형 대표, 양보경 이사 참석. biomni, claude science, chatgpt, 구글 co-scientist 관련 동향 및 국내 현황 논의",
+      "extra": {},
+      "evidence": [
+        {
+          "kind": "doc",
+          "url": "../images/performance/1798781036831_0_NDA_-.hwpx",
           "name": "붙임. 비밀유지계약서(NDA)_한양대-바이오넥서스(주).hwpx"
         }
       ]
