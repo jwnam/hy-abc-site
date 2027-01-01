@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T14:32:49",
-  "count": 98,
+  "generated_at": "2027-01-01T14:34:43",
+  "count": 99,
   "items": [
     {
       "id": 97,
@@ -41,6 +41,29 @@
           "kind": "image",
           "url": "../images/performance/1796355906966_0_BI_.png",
           "name": "BI컴퓨팅 서버 사용자 교육.png"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "group": "external",
+      "group_label": "대외활동 성과",
+      "category": "기업 컨설팅(자문)",
+      "title": "EAST-ARC Valley 참여기업 컨설팅",
+      "performers": [
+        "남진우"
+      ],
+      "date": "2026-11-27",
+      "year": 2026,
+      "center": "가상실험실센터 (AI 가상실험실 기반센터)",
+      "summary": "RNAi 3세대 기술인 shRNAmir의 AI기반 최적화 설계 기술 (shRNAi) 논의 - 김태형 대표, 양보경 이사 참석. 해당 기술의 국내/국외 특허 출원 내용 및 협력 논의",
+      "content_full": "RNAi 3세대 기술인 shRNAmir의 AI기반 최적화 설계 기술 (shRNAi) 논의 - 김태형 대표, 양보경 이사 참석. 해당 기술의 국내/국외 특허 출원 내용 및 협력 논의",
+      "extra": {},
+      "evidence": [
+        {
+          "kind": "doc",
+          "url": "../images/performance/1798781683181_0_NDA_-.hwpx",
+          "name": "붙임. 비밀유지계약서(NDA)_한양대-바이오넥서스(주).hwpx"
         }
       ]
     },
