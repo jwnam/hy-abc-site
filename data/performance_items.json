@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T13:41:12",
+  "generated_at": "2027-01-01T14:19:27",
   "count": 96,
   "items": [
     {
@@ -58,23 +58,6 @@
       "center": "공통/연구소",
       "summary": "BIOINFO/GIW ISCB-Asia 2026 계기 한국생명정보학회(KSBi)로부터 특별공로상 수상. 학술대회 개최 및 생명정보학 연구 발전에 기여한 공로 인정. 상금 지급 서류 제출 완료(2026.11.27). 국내 생명정보학 주요 학술상이며 연구소 위상 제고에 기여.",
       "content_full": "BIOINFO/GIW ISCB-Asia 2026 계기 한국생명정보학회(KSBi)로부터 특별공로상 수상. 학술대회 개최 및 생명정보학 연구 발전에 기여한 공로 인정. 상금 지급 서류 제출 완료(2026.11.27). 국내 생명정보학 주요 학술상이며 연구소 위상 제고에 기여.",
-      "extra": {},
-      "evidence": []
-    },
-    {
-      "id": 96,
-      "group": "academic",
-      "group_label": "학술활동 성과",
-      "category": "워크숍",
-      "title": "연세대학교 공동 워크숍 개최 (2026.11.19)",
-      "performers": [
-        "남진우"
-      ],
-      "date": "2026-11-19",
-      "year": 2026,
-      "center": "공통/연구소",
-      "summary": "2026년 11월 19일 연세대학교와의 공동 워크숍 개최. 연구소 간 학술 교류 및 협력 강화를 위한 행사로 진행됨. 연구소 발전 협력 방안 논의 및 공동 연구 방향 모색. 공식 명칭·주제·참석자 세부 정보는 추후 보완 예정.",
-      "content_full": "2026년 11월 19일 연세대학교와의 공동 워크숍 개최. 연구소 간 학술 교류 및 협력 강화를 위한 행사로 진행됨. 연구소 발전 협력 방안 논의 및 공동 연구 방향 모색. 공식 명칭·주제·참석자 세부 정보는 추후 보완 예정.",
       "extra": {},
       "evidence": []
     },
@@ -368,6 +351,29 @@
           "kind": "link",
           "url": "https://doi.org/10.1021/acssensors.6c01324",
           "name": "논문 원문(DOI/PubMed)"
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "group": "external",
+      "group_label": "대외활동 성과",
+      "category": "MOU",
+      "title": "EAST-ARC Valley 참여기업 컨설팅",
+      "performers": [
+        "남진우"
+      ],
+      "date": "2026-09-25",
+      "year": 2026,
+      "center": "가상실험실센터 (AI 가상실험실 기반센터)",
+      "summary": "바이오넥서스 AI과학자 동향 자문 - 김태형 대표, 양보경 이사 참석. biomni, claude science, chatgpt, 구글 co-scientist 관련 동향 및 국내 현황 논의",
+      "content_full": "바이오넥서스 AI과학자 동향 자문 - 김태형 대표, 양보경 이사 참석. biomni, claude science, chatgpt, 구글 co-scientist 관련 동향 및 국내 현황 논의",
+      "extra": {},
+      "evidence": [
+        {
+          "kind": "doc",
+          "url": "../images/performance/1798780767285_0_NDA_-.hwpx",
+          "name": "붙임. 비밀유지계약서(NDA)_한양대-바이오넥서스(주).hwpx"
         }
       ]
     },
