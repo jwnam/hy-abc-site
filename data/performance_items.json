@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T10:25:28",
+  "generated_at": "2027-01-02T10:28:26",
   "count": 100,
   "items": [
     {
@@ -167,14 +167,24 @@
       "group_label": "학술활동 성과",
       "category": "국내 심포지움",
       "title": "HY-ABC–KIST(CABR) 공동 연구 심포지움",
-      "performers": [],
+      "performers": [
+        "전대원"
+      ],
       "date": "2026-11-16",
       "year": 2026,
       "center": "공통/연구소",
       "summary": "학술활동(심포지움): HY-ABC–KIST(CABR) 공동 연구 심포지움. 일자 2026.11.16. 첨단바이오융합연구소(HY-ABC) 주최 학술행사.",
       "content_full": "학술활동(심포지움): HY-ABC–KIST(CABR) 공동 연구 심포지움. 일자 2026.11.16. 첨단바이오융합연구소(HY-ABC) 주최 학술행사.",
-      "extra": {},
-      "evidence": []
+      "extra": {
+        "host": "첨단바이오융합연구소"
+      },
+      "evidence": [
+        {
+          "kind": "pdf",
+          "url": "../images/performance/1798853306004_0_HY_IBB_CABR_Poster.pdf",
+          "name": "HY_IBB_CABR_Poster.pdf"
+        }
+      ]
     },
     {
       "id": 89,
