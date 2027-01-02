@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T10:25:14",
+  "generated_at": "2027-01-02T10:25:28",
   "count": 100,
   "items": [
     {
@@ -77,6 +77,11 @@
           "kind": "image",
           "url": "../images/performance/1798853114863_0_png",
           "name": "파스퇴르 연구소 세미나.png"
+        },
+        {
+          "kind": "image",
+          "url": "../images/performance/1798853128990_0_2027-01-02_10.24.16.png",
+          "name": "스크린샷 2027-01-02 오전 10.24.16.png"
         }
       ]
     },
