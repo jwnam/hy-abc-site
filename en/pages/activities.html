@@ -700,6 +700,30 @@
             </p>
 
             <div class="event-board">
+                <!-- 2026 Annual HY-ABC Workshop — GlocalLab AI Virtual Lab & Self-Driving Lab Presentations and Discussion -->
+                <div class="event-card" onclick="openEventModal('annual-workshop-2026')" tabindex="0" role="button" aria-label="View details for HY-ABC Workshop — GlocalLab AI Virtual Lab & Self-Driving Lab Presentations and Discussion">
+                    <div class="event-thumb">
+                        <span class="event-badge">Workshop</span>
+                        <img src="../../images/activities/hy-abc-workshop-2026-12-28.png" alt="HY-ABC Workshop — GlocalLab AI Virtual Lab & Self-Driving Lab Presentations and Discussion poster">
+                    </div>
+                    <div class="event-meta">
+                        <h4>HY-ABC Workshop — GlocalLab AI Virtual Lab &amp; Self-Driving Lab Presentations and Discussion</h4>
+                        <span class="ev-date">2026.12.28</span>
+                    </div>
+                </div>
+
+                <!-- HY-ABC × Institut Pasteur Korea MASLD Joint Symposium -->
+                <div class="event-card" onclick="openEventModal('pasteur-masld')" tabindex="0" role="button" aria-label="View details for HY-ABC × Institut Pasteur Korea MASLD Joint Symposium">
+                    <div class="event-thumb">
+                        <span class="event-badge">Symposium</span>
+                        <img src="../../images/activities/pasteur-masld-symposium-2026-12-22.png" alt="HY-ABC × Institut Pasteur Korea MASLD Joint Symposium poster">
+                    </div>
+                    <div class="event-meta">
+                        <h4>HY-ABC × Institut Pasteur Korea MASLD Joint Symposium</h4>
+                        <span class="ev-date">2026.12.22</span>
+                    </div>
+                </div>
+
                 <!-- BIOINFO/GIW ISCB-Asia 2026 — HY-ABC Glocal Workshop -->
                 <div class="event-card" onclick="openEventModal('iscb-asia-2026')" tabindex="0" role="button" aria-label="View details for BIOINFO/GIW ISCB-Asia 2026 — HY-ABC Glocal Workshop">
                     <div class="event-thumb">
@@ -851,6 +875,17 @@
                         <span class="poster-date">2026.8.25</span>
                     </div>
                 </div>
+
+                <!-- Card 7 -->
+                <div class="poster-card">
+                    <div class="poster-image-wrapper">
+                        <img src="../../images/performance/1796355906966_0_BI_.png" alt="2026.12.23 - BI/Computing Core Server Self-Service User Training">
+                    </div>
+                    <div class="poster-card-content">
+                        <h4 class="poster-title">BI Server User Training</h4>
+                        <span class="poster-date">2026.12.23</span>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -909,6 +944,51 @@
     <!-- Institute Academic Activities event data & modal control -->
     <script>
         const HYABC_EVENTS = {
+            'annual-workshop-2026': {
+                title: 'HY-ABC Workshop — GlocalLab AI Virtual Lab & Self-Driving Lab Presentations and Discussion',
+                date: '2026.12.28 (Sun) 16:30~21:00 · The Grand Lotte Carlton Suite 36F (Sogong-dong, Seoul)',
+                images: ['../../images/activities/hy-abc-workshop-2026-12-28.png'],
+                desc: `<p>The <strong>2026 Annual HY-ABC Workshop — "Opening Advanced BioConvergence Research with AI Virtual Labs"</strong>, hosted by the Institute of Advanced BioConvergence. GlocalLab AI virtual lab and self-driving lab research was presented, followed by a general discussion.</p>
+                <ul>
+                    <li><strong>Congratulatory / Opening Remarks</strong> : Jin-Wu Nam, Director — Institute introduction · Performance exchange review</li>
+                    <li><strong>Participants</strong> : Institute faculty · researchers, Thermo Fisher Scientific K-AIC</li>
+                    <li><strong>Moderator</strong> : Prof. Beomsoo Park</li>
+                </ul>
+                <p><strong>Program</strong></p>
+                <ul>
+                    <li>16:40–16:55 Opening remarks & institute introduction · performance exchange review — Director Jin-Wu Nam</li>
+                    <li>16:55–17:25 〈Self-Driving Lab AI Workframe Development〉 Two Frontiers of an AI Scientist: Lab-in-the-Loop and Scientific Intelligence — Prof. Jisu Mok (Hanyang Univ., Dept. of Electronic Engineering)</li>
+                    <li>17:25–17:40 〈Self-Driving Lab Automation System Development〉 Towards the Lab of Future: Self-Driving Labs — Thermo Fisher Scientific K-AIC</li>
+                    <li>17:40–18:00 Group photo & general discussion</li>
+                    <li>18:00–21:00 Dinner & networking</li>
+                </ul>`
+            },
+            'pasteur-masld': {
+                title: 'HY-ABC × Institut Pasteur Korea MASLD Joint Symposium',
+                date: '2026.12.22 (Tue) 14:00~17:05 · Hanyang University College of Medicine Main Bldg. 6F TBL room',
+                images: ['../../images/activities/pasteur-masld-symposium-2026-12-22.png'],
+                desc: `<p>The <strong>"Joint Symposium for the Development of Therapeutics for Metabolic dysfunction-Associated Steatotic Liver Disease (MASLD)"</strong>, co-hosted by the Hanyang Institute of Science and Technology × Institut Pasteur Korea, with the Institute of Advanced BioConvergence as a participant.</p>
+                <p><strong>Hosts</strong> : Hanyang Institute of Science and Technology · Institut Pasteur Korea · Institute of Advanced BioConvergence</p>
+                <p><strong>Session 1 · Building a Multi-Omics-Based Virtual Lab (Hanyang University)</strong></p>
+                <ul>
+                    <li>Introduction to the MASLD multi-omics analysis platform — Prof. Daewon Jeon (Hanyang Institute of Science and Technology · L-MRC)</li>
+                    <li>SLC Perturb-seq research introduction — Minsu Kim (Theragen Bio) · Dr. Gyeongwook Bin (Institute of Advanced BioConvergence)</li>
+                </ul>
+                <p><strong>Session 2 · MASLD Therapeutic Target Candidates (Hanyang University)</strong></p>
+                <ul>
+                    <li>Target 1. CYP family — Dr. Gyeryeol Park · Dr. Seungmin Lee</li>
+                    <li>Target 2. SLC family — Dr. Seonmi Park · Dr. Hyeyoung Kim</li>
+                    <li>Target 3. MLKL ATP pocket inhibitor — Dr. Inyoung Kang · Dr. Jeongwoo Park</li>
+                </ul>
+                <p><strong>Session 3 · Research & Screening Platforms (Institut Pasteur Korea)</strong></p>
+                <ul>
+                    <li>High-Throughput Image-Based Screening Platform at Institut Pasteur Korea — Dr. Jiho Kim</li>
+                    <li>Lead optimization strategy of anti-TB drug candidate — Dr. Inhee Choi</li>
+                    <li>Deciphering the mechanism of liver diseases using multicellular spheroid models — Dr. Suyeon Lee</li>
+                    <li>3D Spheroid-Based Drug Screening Strategy for Lead Candidate Identification — Dr. Sanghwa Kim</li>
+                    <li>HIF-1α–ASS1 axis drives arginine metabolism reprogramming in hepatic fibrosis — Dr. Yeonhwa Song</li>
+                </ul>`
+            },
             'iscb-asia-2026': {
                 title: 'BIOINFO/GIW ISCB-Asia 2026 — HY-ABC Glocal Workshop',
                 date: '2026.11.18 (Tue) 15:45~17:45 · Korean Society for Bioinformatics ISCB-Asia 2026',
