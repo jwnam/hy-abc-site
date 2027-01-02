@@ -1155,42 +1155,64 @@
                 card.addEventListener('click', open);
                 card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
             };
+            // event-board(연구소 학술활동) 카드용 모달 연결
+            const wireEv = (card, title, date, img, desc) => {
+                card.style.cursor = 'pointer'; card.setAttribute('tabindex', '0'); card.setAttribute('role', 'button');
+                const open = () => openModalData({ title: title, date: date, images: [img], desc: desc });
+                card.addEventListener('click', open);
+                card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+            };
             fetch('../data/activities_items.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(d => {
                 if (!d || !d.items) return;
                 const sig = {};
                 document.querySelectorAll('section[id]').forEach(s => {
                     sig[s.id] = [];
-                    s.querySelectorAll('.poster-card').forEach(c => {
-                        const t = c.querySelector('.poster-title'), dt = c.querySelector('.poster-date');
+                    s.querySelectorAll('.poster-card, .event-card').forEach(c => {
+                        const t = c.querySelector('.poster-title, .event-meta h4'), dt = c.querySelector('.poster-date, .ev-date');
                         sig[s.id].push({ hoe: hoeOf(t && t.textContent), t: norm(t && t.textContent), d: dkey(dt && dt.textContent), el: c });
                     });
                 });
                 // 기존 카드 이미지가 404 등으로 깨지면 업로드 포스터로 자동 대체
                 const heal = (card, poster) => {
-                    const im = card && card.querySelector('.poster-image-wrapper img');
+                    const im = card && card.querySelector('img');
                     if (!im || !poster) return;
                     im.addEventListener('error', () => { im.src = poster; }, { once: true });
                     if (im.complete && im.naturalWidth === 0) im.src = poster;
                 };
                 d.items.forEach(it => {
                     const sec = document.querySelector('section#' + it.section); if (!sec) return;
-                    const grid = sec.querySelector('[class*="grid"]'); if (!grid) return;
+                    const board = sec.querySelector('.event-board');           // 연구소 학술활동(event-board)
+                    const grid = board || sec.querySelector('[class*="grid"]'); if (!grid) return;
                     const hh = hoeOf(it.title), tt = norm(it.title), dd = dkey(it.date);
                     const m = (sig[it.section] || []).find(e =>
                         (hh && e.hoe === hh) || (dd && e.d && e.d === dd) || (tt && e.t && tt === e.t));
                     if (m) { heal(m.el, it.poster); return; }  // 이미 있는 카드 → 깨진 이미지만 보정
-                    const card = document.createElement('div');
-                    card.className = 'poster-card db-card';
-                    card.dataset.desc = it.summary ? ('<p>' + esc(it.summary) + '</p>') : '';
                     const dateLine = fmtDate(it.date) + (it.venue ? (' · ' + it.venue) : '');
-                    card.innerHTML =
-                        '<span class="db-chip">성과</span>' +
-                        '<div class="poster-image-wrapper"><img src="' + esc(it.poster) + '" alt="' + esc(it.title) + '" loading="lazy"></div>' +
-                        '<div class="poster-card-content"><h4 class="poster-title">' + esc(it.title) + '</h4>' +
-                        '<span class="poster-date">' + esc(dateLine) + '</span></div>';
-                    grid.appendChild(card);
+                    const desc = it.summary ? ('<p>' + esc(it.summary) + '</p>') : '';
+                    let card;
+                    if (board) {                                              // event-card 형태로 주입
+                        card = document.createElement('div');
+                        card.className = 'event-card db-card';
+                        card.innerHTML =
+                            '<div class="event-thumb"><span class="event-badge">성과</span>' +
+                            '<img src="' + esc(it.poster) + '" alt="' + esc(it.title) + '" loading="lazy"></div>' +
+                            '<div class="event-meta"><h4>' + esc(it.title) + '</h4>' +
+                            '<span class="ev-date">' + esc(dateLine) + '</span></div>';
+                        grid.appendChild(card);
+                        wireEv(card, it.title, dateLine, it.poster, desc);
+                    } else {                                                  // poster-card 형태로 주입
+                        card = document.createElement('div');
+                        card.className = 'poster-card db-card';
+                        card.dataset.desc = desc;
+                        card.innerHTML =
+                            '<span class="db-chip">성과</span>' +
+                            '<div class="poster-image-wrapper"><img src="' + esc(it.poster) + '" alt="' + esc(it.title) + '" loading="lazy"></div>' +
+                            '<div class="poster-card-content"><h4 class="poster-title">' + esc(it.title) + '</h4>' +
+                            '<span class="poster-date">' + esc(dateLine) + '</span></div>';
+                        grid.appendChild(card);
+                        wire(card);
+                    }
                     (sig[it.section] = sig[it.section] || []).push({ hoe: hh, t: tt, d: dd, el: card });
-                    wire(card);
                 });
             }).catch(() => { });
         })();

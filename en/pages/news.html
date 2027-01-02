@@ -1275,6 +1275,56 @@
             });
         })();
     </script>
+    <!-- Performance notice feed (news_items.json) auto-injection -->
+    <script>
+        (function () {
+            var container = document.querySelector('#notice .notice-container');
+            if (!container) return;
+            var norm = function (s) { return (s || '').replace(/\s/g, '').toLowerCase(); };
+            var dkey = function (s) { var m = (s || '').match(/(\d{4})[.\-](\d{1,2})[.\-](\d{1,2})/); return m ? (m[1] + '-' + (+m[2]) + '-' + (+m[3])) : ''; };
+            var fmt = function (s) { var m = (s || '').match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return s || ''; return m[1] + '.' + m[2] + '.' + m[3]; };
+            var esc = function (s) { return (s == null ? '' : String(s)).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]); }); };
+            function openNoticeModal(item) {
+                var t = item.querySelector('.notice-title'), d = item.querySelector('.notice-date'), p = item.querySelector('.notice-description');
+                document.getElementById('nmTitle').textContent = t ? t.textContent.trim() : '';
+                var de = document.getElementById('nmDate'); de.textContent = d ? d.textContent.trim() : ''; de.style.display = d ? '' : 'none';
+                document.getElementById('nmDesc').innerHTML = p ? p.innerHTML : '';
+                document.getElementById('noticeModal').classList.add('open'); document.body.style.overflow = 'hidden';
+            }
+            function wire(item) {
+                item.setAttribute('tabindex', '0'); item.setAttribute('role', 'button');
+                if (!item.querySelector('.notice-more')) { var h = document.createElement('span'); h.className = 'notice-more'; h.textContent = 'View details →'; item.appendChild(h); }
+                item.addEventListener('click', function () { openNoticeModal(item); });
+                item.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openNoticeModal(item); } });
+            }
+            fetch('../../data/news_items.json?v=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+                if (!d || !d.items || !d.items.length) return;
+                var existing = [].map.call(container.querySelectorAll('.notice-item'), function (el) {
+                    var t = el.querySelector('.notice-title'), dt = el.querySelector('.notice-date');
+                    return { t: norm(t && t.textContent), d: dkey(dt && dt.textContent) };
+                });
+                var dup = function (title, date) {
+                    var nt = norm(title), dd = dkey(date);
+                    return existing.some(function (e) {
+                        if (dd && e.d && e.d === dd) { var a = nt.slice(0, 12); if (a && e.t.indexOf(a) >= 0) return true; }
+                        return nt && e.t && nt === e.t;
+                    });
+                };
+                d.items.slice().sort(function (a, b) { return (a.date || '') < (b.date || '') ? -1 : 1; }).forEach(function (it) {
+                    if (dup(it.title, it.date)) return;
+                    var el = document.createElement('div');
+                    el.className = 'notice-item db-notice';
+                    el.innerHTML =
+                        '<div class="notice-header"><h3 class="notice-title">' + esc(it.title) + '</h3>' +
+                        '<span class="notice-date">' + esc(fmt(it.date)) + '</span></div>' +
+                        '<p class="notice-description">' + esc(it.summary || '') + '</p>';
+                    container.insertBefore(el, container.firstChild);
+                    existing.push({ t: norm(it.title), d: dkey(it.date) });
+                    wire(el);
+                });
+            }).catch(function () { });
+        })();
+    </script>
 <div id="langSwitch" style="position:fixed;top:14px;right:14px;z-index:3000;display:flex;gap:2px;font-size:13px;font-weight:600;background:rgba(255,255,255,.93);border:1px solid #d7dee8;border-radius:20px;padding:3px 4px;box-shadow:0 2px 8px rgba(0,0,0,.14)"><a href="../../pages/news.html" style="padding:3px 11px;border-radius:16px;text-decoration:none;color:#334155;background:transparent">KO</a><a href="news.html" style="padding:3px 11px;border-radius:16px;text-decoration:none;color:#fff;background:#1450b6">EN</a></div>
 </body>
 </html>
