@@ -700,6 +700,30 @@
             </p>
 
             <div class="event-board">
+                <!-- 첨단바이오융합연구소 워크샾 — 글로컬랩 AI가상실험실·자율실험실 -->
+                <div class="event-card" onclick="openEventModal('hyabc-workshop-2026-12')" tabindex="0" role="button" aria-label="첨단바이오융합연구소 워크샾 — 글로컬랩 AI가상실험실·자율실험실 발표 및 토론회 자세히 보기">
+                    <div class="event-thumb">
+                        <span class="event-badge">워크샾</span>
+                        <img src="../images/activities/hyabc-workshop-2026-12.jpg" alt="첨단바이오융합연구소 워크샾 포스터" onerror="this.style.display='none'">
+                    </div>
+                    <div class="event-meta">
+                        <h4>첨단바이오융합연구소 워크샾 — 글로컬랩 AI가상실험실·자율실험실</h4>
+                        <span class="ev-date">2026.12.28</span>
+                    </div>
+                </div>
+
+                <!-- HY-ABC × 한국파스퇴르연구소 Joint Symposium -->
+                <div class="event-card" onclick="openEventModal('pasteur-joint-sym-2026-12')" tabindex="0" role="button" aria-label="HY-ABC × 한국파스퇴르연구소 Joint Symposium 자세히 보기">
+                    <div class="event-thumb">
+                        <span class="event-badge">심포지움</span>
+                        <img src="../images/activities/pasteur-joint-sym-2026-12.jpg" alt="HY-ABC × 한국파스퇴르연구소 Joint Symposium 포스터" onerror="this.style.display='none'">
+                    </div>
+                    <div class="event-meta">
+                        <h4>HY-ABC × 한국파스퇴르연구소 지방간질환 Joint Symposium</h4>
+                        <span class="ev-date">2026.12.22</span>
+                    </div>
+                </div>
+
                 <!-- BIOINFO/GIW ISCB-Asia 2026 — HY-ABC Glocal Workshop -->
                 <div class="event-card" onclick="openEventModal('iscb-asia-2026')" tabindex="0" role="button" aria-label="BIOINFO/GIW ISCB-Asia 2026 — HY-ABC Glocal Workshop 자세히 보기">
                     <div class="event-thumb">
@@ -909,6 +933,30 @@
     <!-- 연구소 학술활동 이벤트 데이터 & 모달 제어 -->
     <script>
         const HYABC_EVENTS = {
+            'hyabc-workshop-2026-12': {
+                title: '첨단바이오융합연구소 워크샾 — 글로컬랩 AI가상실험실·자율실험실 발표 및 토론회',
+                date: '2026.12.28 (월) · 더그랜드롯데 서울',
+                images: [],
+                desc: `<p>첨단바이오융합연구소 주최 워크샾. 글로컬랩의 AI가상실험실 및 자율실험실 연구 성과를 발표하고 HY EAST-ARC Valley 거점 협의회 구성원들과 토론회를 진행했습니다.</p>
+                <ul>
+                    <li>일시: 2026.12.28(월) · 더그랜드롯데 서울</li>
+                    <li>발표: 글로컬랩 AI가상실험실 · 자율실험실 연구성과</li>
+                    <li>축사: 안진호 부총장</li>
+                    <li>참여: 한양대(앵커) · 왕십리/성수 · 홍릉(서울바이오허브) · 수서/문정 · 판교/광교 기업 · ERICA</li>
+                </ul>`
+            },
+            'pasteur-joint-sym-2026-12': {
+                title: 'HY-ABC × 한국파스퇴르연구소 대사이상 지방간질환 치료약물 개발 Joint Symposium',
+                date: '2026.12.22 (화)',
+                images: [],
+                desc: `<p>IBB 바이오의약혁신기술연구센터·한국파스퇴르연구소·첨단바이오융합연구소 공동 주최의 Joint Symposium입니다.</p>
+                <ul>
+                    <li>일시: 2026.12.22(화)</li>
+                    <li>주제: 대사이상 관련 지방간질환 치료약물 개발</li>
+                    <li>참석: 총 32명</li>
+                    <li>공동 주최: IBB 바이오의약혁신기술연구센터 · 한국파스퇴르연구소 · 첨단바이오융합연구소</li>
+                </ul>`
+            },
             'iscb-asia-2026': {
                 title: 'BIOINFO/GIW ISCB-Asia 2026 — HY-ABC Glocal Workshop',
                 date: '2026.11.18 (화) 15:45~17:45 · 한국생명정보학회 ISCB-Asia 2026',
